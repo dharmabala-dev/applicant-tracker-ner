@@ -2,18 +2,28 @@
 import React from 'react';
 // import PropTypes from 'prop-types';
 import { Routes, Route } from 'react-router-dom';
-import urls from './constants/routes.json';
+import routes from './constants/routes.json';
 import Home from './containers/Home';
 import About from './containers/About';
 import Contact from './containers/Contact';
 import NotFound from './containers/pageNotFound';
-
+import SearchResult from './containers/search_result';
+import Template from './containers/template';
 function AppRouter() {
     return (
         <Routes>
-            <Route exact path={urls?.HOME} element={<Home />} />
-            <Route exact path={urls?.ABOUT} element={<About />} />
-            <Route exact path={urls?.CONTACT} element={<Contact />} />
+            <Route exact path={routes?.HOME} element={
+                <Template screen={<Home />} title={`Welcome Back`} />
+            } />
+            <Route exact path={routes?.ABOUT} element={
+                <Template screen={<About />} title={`About`} />
+            } />
+            <Route exact path={routes?.CONTACT} element={
+                <Template screen={<Contact />} title={`Contact`} />
+            } />
+            <Route exact path={routes?.SEARCHRESULT} element={
+                <Template screen={<SearchResult />} title={`Search Result`} />
+            } />
             <Route path="*" element={<NotFound />} />
         </Routes>
     )

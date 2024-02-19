@@ -46,8 +46,7 @@
     "eject": "react-scripts eject",
     "lint": "eslint .",
     "lint:fix": "eslint src/ --fix",
-    "format": "prettier --write './**/*.{js,jsx,md,json}' --config ./.prettierrc",
-    "prepare": "husky install"
+    "format": "prettier --write './**/*.{js,jsx,md,json}' --config ./.prettierrc"
   },
   "eslintConfig": {
     "extends": [

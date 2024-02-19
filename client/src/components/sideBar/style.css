@@ -1,0 +1,46 @@
+.sidebar {
+	width: 4.625em;
+	height: 90%;
+	display: flex;
+	flex-direction: column;
+	position: fixed;
+	align-items: center;
+}
+
+
+.iconActive {
+	width: 30px;
+	height: 30px;
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	border-radius: 6px;
+	justify-content: center;
+	border: 1px solid transparent;
+	padding: 4px;
+}
+
+.iconActive:hover {
+	/* border: 1px solid #ad7bff; */
+	border: 1px solid transparent;
+	background-color: #6c0abf;
+	border-radius: 6px;
+}
+
+.iconProp {
+	justify-content: center;
+}
+
+.iconSelected {
+	/* border: 1px solid #ad7bff; */
+	border: 1px solid transparent;
+	background-color: #6c0abf;
+	border-radius: 6px;
+	width: 30px;
+	height: 30px;
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	padding: 4px;
+	justify-content: center;
+}
