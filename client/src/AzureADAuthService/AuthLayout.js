@@ -58,7 +58,6 @@ export default function AuthLayout() {
                     sx={{
                         marginTop: 1,
                         marginRight: 1,
-                        bgcolor: "violet"
                     }}
                 >
                     {activeAccount ? activeAccount.name : "Sign in"}

@@ -24,10 +24,8 @@ const MainContent = () => {
     return (
         <div className="App">
             <AuthenticatedTemplate>
-                {console.log(activeAccount)}
                 {activeAccount ? (
                     <div>
-                        {/* {activeAccount.idTokenClaims} */}
                         <h1>Logged in</h1>
                     </div>
                 ) : null}
