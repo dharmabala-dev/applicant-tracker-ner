@@ -12,6 +12,9 @@ import Template from './containers/template';
 function AppRouter() {
     return (
         <Routes>
+             <Route exact path={routes?.DEFAULT} element={
+                <Template screen={<Home />} title={`Welcome Back`} />
+            } />
             <Route exact path={routes?.HOME} element={
                 <Template screen={<Home />} title={`Welcome Back`} />
             } />
