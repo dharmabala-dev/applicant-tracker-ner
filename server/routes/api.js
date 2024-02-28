@@ -4,7 +4,6 @@ const pool = require('../config/database');
 
 api.use('/file', require('./file'));
 api.use('/search', require('./search'));
-api.use('/entity', require('./entity'));
 
 api.get('/', (req, res) => {
     //just to check db connectivity
@@ -14,9 +13,7 @@ api.get('/', (req, res) => {
         return;
         }
         res.json('Query Result:' + JSON.stringify(result.rows));
-        //pool.end(); // close the connection pool when done
     });
-    //res.send('Welcome to the API!'+ output);
 });
 
 module.exports = api;

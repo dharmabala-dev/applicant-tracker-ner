@@ -1,6 +1,10 @@
 const express = require('express');
+const multer = require('multer');
 const handler = require('../handlers/file');
+
 const file = express.Router();
+const storage = multer.memoryStorage();
+const upload = multer({ storage: storage });
 
 file.get('/', (req, res) => {
     res.send('File Handling');
@@ -8,7 +12,9 @@ file.get('/', (req, res) => {
 
 file.get('/fetch', handler.get_by_url);
 
-file.post('/upload', handler.upload);
+file.post('/upload', upload.single('file'), handler.upload);
+
+file.post('/bulkupload', upload.array('file'), handler.bulk_upload);
 
 file.delete('/delete', handler.delete);
 
