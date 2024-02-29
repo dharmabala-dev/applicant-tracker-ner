@@ -9,9 +9,9 @@ import SettingsIcon from "@mui/icons-material/Settings";
 import PowerSettingsNewIcon from "@mui/icons-material/PowerSettingsNew";
 
 const DetachedSidebar = () => {
-  // Below styled route is hard coded and must be changed to a location value coming from local storage or url
-  const styledRoute = "Contact";
-  const [selected, setSelected] = useState(styledRoute);
+    // Below styled route is hard coded and must be changed to a location value coming from local storage or url
+    const styledRoute = 'Home';
+    const [selected, setSelected] = useState(styledRoute);
 
   const navigate = useNavigate();
 

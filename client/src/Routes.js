@@ -9,6 +9,7 @@ import Contact from './containers/Contact';
 import NotFound from './containers/pageNotFound';
 import SearchResult from './containers/search_result';
 import Template from './containers/template';
+import Login from './containers/login';
 function AppRouter() {
     return (
         <Routes>
@@ -26,6 +27,9 @@ function AppRouter() {
             } />
             <Route exact path={routes?.SEARCHRESULT} element={
                 <Template screen={<SearchResult />} title={`Search Result`} />
+            } />
+            <Route exact path={routes?.LOGIN} element={
+                <Login />
             } />
             <Route path="*" element={<NotFound />} />
         </Routes>
