@@ -1,4 +1,4 @@
-const textAnalyticsClient = require('../config/azure');
+const {textAnalyticsClient} = require('../config/azure');
 
 function filterEntity(entities){
     const profile = {

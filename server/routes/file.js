@@ -10,7 +10,9 @@ file.get('/', (req, res) => {
     res.send('File Handling');
   });
 
-file.get('/fetch', handler.get_by_url);
+file.get('/fetch', handler.get_blob);
+
+file.get('/fetchall', handler.get_all_blobs);
 
 file.post('/upload', upload.single('file'), handler.upload);
 
