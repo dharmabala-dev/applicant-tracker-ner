@@ -8,13 +8,92 @@
 <body>
   <form id="testForm" enctype="multipart/form-data">
     <input type="file" name="file" id="files" multiple required>
-    <button type="submit">Upload File</button>
+    <button type="submit">Upload File(s)</button>
   </form>
+  <br><br><br><br>
+  <button onclick="loadOptions()">Refresh</button>
+  <label for="blobs">Blob Names</label>
+  <select id="blobs">
+    <option value="" disabled selected>Select your option</option>
+  </select>
+  <button onclick="downloadpdf()">Download</button>
+  <button onclick="viewpdf()">View the Resume</button>
+  <button onclick="deletepdf()">Delete File</button>
 <script>
+  let oldBlobs=[];
+  function loadOptions(){
+    fetch(`/api/file/fetchall`)
+        .then(response => response.json())
+        .then(blobs => {
+          console.log(blobs);
+          const deletedBlobs = oldBlobs.filter(val => !blobs.includes(val))
+          if(deletedBlobs.length!=0 && oldBlobs.length!=0){
+            for(const blob of deletedBlobs){
+              document.getElementById(blob).remove();
+            }
+          }
+          for(const blob of blobs){
+            const existedOption = document.getElementById(blob);
+            if(!existedOption){
+            createOptions(blob);
+            }
+          }
+          oldBlobs=blobs;
+        })  
+        .catch(error => console.error('API Error:', error));
+  }
+  function createOptions(blobName){
+    option = document.createElement('option');
+    option.id=blobName;
+    option.appendChild(document.createTextNode(blobName));
+    document.getElementById('blobs').appendChild(option);
+  }
   document.getElementById("testForm").addEventListener("submit",function() {
   this.method="post"
   this.action = document.getElementById('files').files.length > 1? "/api/file/bulkupload" : "/api/file/upload"
-})
+});
+function viewpdf(){
+  const blobName = document.getElementById('blobs').value;
+    if(blobName){
+      window.open(`/api/file/fetch?blobName=${blobName}`)
+    }
+}
+function downloadpdf(){
+    const blobName = document.getElementById('blobs').value;
+    if(blobName){
+    fetch(`/api/file/fetch?blobName=${blobName}`)
+        .then(response => response.arrayBuffer())  
+        .then(buffer => {
+            const blob = new Blob([buffer], { type: 'application/pdf' });
+
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = blobName;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        })
+        .catch(error => console.error('API Error:', error));
+      }
+  }
+  function deletepdf(){
+    const blobName = document.getElementById('blobs').value;
+    if(blobName){
+      fetch('/api/file/delete', {
+      method: 'DELETE',
+      headers: {
+          'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ blobName: blobName }),})
+      .then(response => response.text())
+      .then(response => {
+        console.log(response);
+      })
+      .catch(error => {
+        console.error('API Error:', error);
+      });
+    }
+  }
 </script>
 </body>
 </html>
