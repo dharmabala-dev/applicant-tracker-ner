@@ -1,10 +1,30 @@
 import React from 'react';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
+import {
+    useMsal,
+} from "@azure/msal-react";
 import Typography from '@mui/material/Typography';
 import MicrosoftLogo from '../../assets/icons/microsoftLogo.svg';
+import { loginRequest } from '../../authConfig';
 
 function Login() {
+    const { instance } = useMsal();
+    let activeAccount;
+
+    if (instance) {
+        activeAccount = instance.getActiveAccount();
+    }
+
+    const handleSignIn = () => {
+        instance
+            .loginPopup({
+                ...loginRequest,
+                redirectUri: "",
+            })
+            .catch((error) => console.log(error));
+    };
+
     return (
         <React.Fragment>
             <Grid container>
@@ -14,6 +34,7 @@ function Login() {
                 <Grid item xs={6} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
                     <Button
                         variant="outlined"
+                        onClick={handleSignIn}
                         sx={{
                             justifyContent: 'flex-start',
                             padding: '15px 20px',
