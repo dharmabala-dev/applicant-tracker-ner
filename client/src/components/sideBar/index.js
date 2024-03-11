@@ -32,183 +32,131 @@ const DetachedSidebar = () => {
   };
 
   return (
-    <Paper
-      square
-      className="sidebar"
-      data-testid="navbar"
-      sx={{
-        // background: "#8c1cea",
-        background: "#F0F0F0",
-        boxShadow: "1px 1px 5px 1px rgba(0,0,0,0.2)",
-        // margin: "5vh 10px 5vh 20px",
-        borderRadius: "8px",
-        zIndex: 111,
-        display: "flex",
-        justifyContent: "space-between",
-      }}
-    >
-      <Box
+
+      <Paper
+        square
+        className="sidebar"
+        data-testid="navbar"
         sx={{
+          // background: "#8c1cea",
+          background: "#F0F0F0",
+          boxShadow: "1px 1px 5px 1px rgba(0,0,0,0.2)",
+          // margin: "5vh 10px 5vh 20px",
+          borderRadius: "8px",
+          zIndex: 111,
           display: "flex",
-          flexDirection: "column",
-          // alignItems: "center",
-          justifyContent: "space-evenly",
-          height: "100%",
+          justifyContent: "space-between",
         }}
       >
-        <Grid
-          id="homepage"
-          elevation={0}
-          className={
-            !checkSelected(routes?.HOME) ? "iconActive" : "iconSelected"
-          }
-          marginTop={2}
-          pt={0.3}
-          onClick={() => onClickHandler("Home", routes?.HOME)}
-          sx={{ cursor: "pointer" }}
-        >
-          <Icon
-            padding="1px 0px 0px 0px"
-            className="iconProp"
-            src={HomeIcon}
-            status={selected === "Home" ? "active" : ""}
-            alt="homeIcon"
-            type="pointer"
-            // clickHandler={() => {
-            //   console.log("Hello");
-            // }}
-          />
-        </Grid>
         <Box
           sx={{
             display: "flex",
-            alignItems: "center",
-            cursor: "pointer",
+            flexDirection: "column",
+            // alignItems: "center",
+            justifyContent: "space-evenly",
+            height: "100%",
           }}
-          onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
         >
-          <SpaceDashboardIcon style={{ color: "#8c1cea" }} />
+          <Grid
+            id="homepage"
+            elevation={0}
+            className={
+              !checkSelected(routes?.HOME) ? "iconActive" : "iconSelected"
+            }
+            marginTop={2}
+            pt={0.3}
+            onClick={() => onClickHandler("Home", routes?.HOME)}
+            sx={{ cursor: "pointer" }}
+          >
+            <Icon
+              padding="1px 0px 0px 0px"
+              className="iconProp"
+              src={HomeIcon}
+              status={selected === "Home" ? "active" : ""}
+              alt="homeIcon"
+              type="pointer"
+              // clickHandler={() => {
+              //   console.log("Hello");
+              // }}
+            />
+          </Grid>
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
-              pl: "5px",
+              cursor: "pointer",
             }}
+            onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
           >
-            Dashboard
+            <SpaceDashboardIcon style={{ color: "#8c1cea" }} />
+          </Box>
+
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              cursor: "pointer",
+            }}
+            onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
+          >
+            <SearchIcon style={{ color: "#8c1cea" }} />
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              cursor: "pointer",
+            }}
+            onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
+          >
+            <PeopleIcon style={{ color: "#8c1cea" }} />
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              cursor: "pointer",
+            }}
+            onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
+          >
+            <CalendarMonthIcon style={{ color: "#8c1cea" }} />
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              cursor: "pointer",
+            }}
+            onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
+          >
+            <InsightsIcon style={{ color: "#8c1cea" }} />
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              cursor: "pointer",
+            }}
+            onClick={() => onClickHandler("Results", routes?.RESULTS)}
+          >
+            <CalendarMonthIcon style={{ color: "#8c1cea" }} />
           </Box>
         </Box>
 
         <Box
           sx={{
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
-            cursor: "pointer",
-          }}
-          onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
-        >
-          <SearchIcon style={{ color: "#8c1cea" }} />
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              pl: "5px",
-            }}
-          >
-            Recent Searches
-          </Box>
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            cursor: "pointer",
-          }}
-          onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
-        >
-          <PeopleIcon style={{ color: "#8c1cea" }} />
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              pl: "5px",
-            }}
-          >
-            Candidates
-          </Box>
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            cursor: "pointer",
-          }}
-          onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
-        >
-          <CalendarMonthIcon style={{ color: "#8c1cea" }} />
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              pl: "5px",
-            }}
-          >
-            Upcoming Events
-          </Box>
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            cursor: "pointer",
-          }}
-          onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
-        >
-          <InsightsIcon style={{ color: "#8c1cea" }} />
-          <Box
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              pl: "5px",
-            }}
-          >
-            Insights
-          </Box>
-        </Box>
-        <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          cursor: "pointer",
-        }}
-        onClick={() => onClickHandler("Results", routes?.RESULTS)}
-      >
-        <CalendarMonthIcon style={{ color: "#8c1cea" }} />
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            pl: "5px",
+            height: "20%",
+            justifyContent: "space-evenly",
           }}
         >
-          Results
+          <SettingsIcon />
+          <PowerSettingsNewIcon />
         </Box>
-      </Box>
-      </Box>
-     
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          height: "20%",
-          justifyContent: "space-evenly",
-        }}
-      >
-        <SettingsIcon />
-        <PowerSettingsNewIcon />
-      </Box>
-    </Paper>
+      </Paper>
+
   );
 };
 
