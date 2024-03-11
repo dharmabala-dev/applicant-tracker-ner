@@ -42,9 +42,10 @@ const MainContent = () => {
 const App = ({ instance }) => {
     return (
         <MsalProvider instance={instance}>
-            <AuthLayout>
+            {/* <AuthLayout>
                 <MainContent />
-            </AuthLayout>
+            </AuthLayout>             */}
+            <Routes />
         </MsalProvider>
     );
 };
