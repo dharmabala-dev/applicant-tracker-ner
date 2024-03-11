@@ -4,5 +4,6 @@
     "HOME":"/Home",
     "ABOUT":"/About",
     "CONTACT":"/Contact",
-    "SEARCHRESULT":"/Result"
+    "SEARCHRESULT":"/Result",
+    "RESULTS":"/Results"
 }

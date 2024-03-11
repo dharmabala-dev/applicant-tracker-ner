@@ -23,7 +23,7 @@ function UserCard({
             sx={{
               width: "150px",
               height: "150px",
-              border: "1px solid red",
+              border: "1px solid grey",
               borderRadius: "30px",
             }}
           ></Box>

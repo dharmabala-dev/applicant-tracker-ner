@@ -8,10 +8,10 @@ import routes from "../../constants/routes.json";
 import SettingsIcon from "@mui/icons-material/Settings";
 import PowerSettingsNewIcon from "@mui/icons-material/PowerSettingsNew";
 import SpaceDashboardIcon from "@mui/icons-material/SpaceDashboard";
-import SearchIcon from '@mui/icons-material/Search';
-import PeopleIcon from '@mui/icons-material/People';
-import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
-import InsightsIcon from '@mui/icons-material/Insights';
+import SearchIcon from "@mui/icons-material/Search";
+import PeopleIcon from "@mui/icons-material/People";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import InsightsIcon from "@mui/icons-material/Insights";
 
 const DetachedSidebar = () => {
   // Below styled route is hard coded and must be changed to a location value coming from local storage or url
@@ -38,9 +38,9 @@ const DetachedSidebar = () => {
       data-testid="navbar"
       sx={{
         // background: "#8c1cea",
-        background:'#F0F0F0',
+        background: "#F0F0F0",
         boxShadow: "1px 1px 5px 1px rgba(0,0,0,0.2)",
-        margin: "5vh 10px 5vh 20px",
+        // margin: "5vh 10px 5vh 20px",
         borderRadius: "8px",
         zIndex: 111,
         display: "flex",
@@ -87,13 +87,12 @@ const DetachedSidebar = () => {
           }}
           onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
         >
-          <SpaceDashboardIcon style={{color:'#8c1cea'}}/>
+          <SpaceDashboardIcon style={{ color: "#8c1cea" }} />
           <Box
             sx={{
-              
               display: "flex",
               alignItems: "center",
-              pl:'5px'
+              pl: "5px",
             }}
           >
             Dashboard
@@ -108,16 +107,15 @@ const DetachedSidebar = () => {
           }}
           onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
         >
-          <SearchIcon style={{color:'#8c1cea'}}/>
+          <SearchIcon style={{ color: "#8c1cea" }} />
           <Box
             sx={{
-              
               display: "flex",
               alignItems: "center",
-              pl:'5px'
+              pl: "5px",
             }}
           >
-           Recent Searches
+            Recent Searches
           </Box>
         </Box>
         <Box
@@ -128,13 +126,12 @@ const DetachedSidebar = () => {
           }}
           onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
         >
-          <PeopleIcon style={{color:'#8c1cea'}}/>
+          <PeopleIcon style={{ color: "#8c1cea" }} />
           <Box
             sx={{
-              
               display: "flex",
               alignItems: "center",
-              pl:'5px'
+              pl: "5px",
             }}
           >
             Candidates
@@ -148,13 +145,12 @@ const DetachedSidebar = () => {
           }}
           onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
         >
-          <CalendarMonthIcon style={{color:'#8c1cea'}}/>
+          <CalendarMonthIcon style={{ color: "#8c1cea" }} />
           <Box
             sx={{
-              
               display: "flex",
               alignItems: "center",
-              pl:'5px'
+              pl: "5px",
             }}
           >
             Upcoming Events
@@ -168,19 +164,38 @@ const DetachedSidebar = () => {
           }}
           onClick={() => onClickHandler("Dashboard", routes?.CONTACT)}
         >
-          <InsightsIcon style={{color:'#8c1cea'}}/>
+          <InsightsIcon style={{ color: "#8c1cea" }} />
           <Box
             sx={{
-              
               display: "flex",
               alignItems: "center",
-              pl:'5px'
+              pl: "5px",
             }}
           >
             Insights
           </Box>
         </Box>
+        <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          cursor: "pointer",
+        }}
+        onClick={() => onClickHandler("Results", routes?.RESULTS)}
+      >
+        <CalendarMonthIcon style={{ color: "#8c1cea" }} />
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            pl: "5px",
+          }}
+        >
+          Results
+        </Box>
       </Box>
+      </Box>
+     
       <Box
         sx={{
           display: "flex",

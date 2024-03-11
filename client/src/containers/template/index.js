@@ -11,11 +11,16 @@ function Template({ title, screen }) {
         // pl={15}
         // pr={4.875}
         // pt={'graph' ? (title ? 6.1 : 5.5) : ''}
-        // pb="2rem"
+        // pb="2rem" 
         sx={{
           display: "flex",
           flexDirection: "column",
-          border: "1px solid red",
+          position:'absolute',
+          left:'190px',
+          padding:'30px 0 0 20px',
+          height:'100vh',
+          width:'calc(100vw - 190px)'
+
         }}
       >
         <Typography

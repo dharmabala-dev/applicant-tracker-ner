@@ -3,10 +3,10 @@
   height: 100vh;
   display: flex;
   flex-direction: column;
-  /* position: fixed; */
+  position: fixed;
   align-items: center;
   padding: 10px;
-  position: absolute;
+  /* position: absolute; */
 }
 
 .iconActive {

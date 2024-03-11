@@ -48,7 +48,7 @@ export default function AuthLayout() {
 
     return (
         <>
-            <div style={{
+            {/* <div style={{
                 float: 'right'
             }}>
                 <Button
@@ -62,7 +62,7 @@ export default function AuthLayout() {
                 >
                     {activeAccount ? activeAccount.name : "Sign in"}
                 </Button>
-            </div>
+            </div> */}
             <Routes />
         </>
     )

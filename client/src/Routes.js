@@ -8,6 +8,7 @@ import About from "./containers/About";
 import Contact from "./containers/Contact";
 import NotFound from "./containers/pageNotFound";
 import SearchResult from "./containers/search_result";
+import Results from "./containers/results";
 import Template from "./containers/template";
 import Login from "./containers/login";
 function AppRouter() {
@@ -39,6 +40,11 @@ function AppRouter() {
         element={<Template screen={<SearchResult />} title={`Search Result`} />}
       />
       <Route exact path={routes?.LOGIN} element={<Login />} />
+      <Route
+        exact
+        path={routes?.RESULTS}
+        element={<Template screen={<Results />} title={`Results`} />}
+      />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
