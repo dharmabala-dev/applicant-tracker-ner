@@ -1,15 +1,27 @@
 import React, { useState } from 'react';
-import { Paper, Grid, Typography } from '@mui/material';
+import { Paper, Grid, Typography, Button } from '@mui/material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import './style.css';
 import HomeIcon from '../../assets/icons/home.svg';
 import Icon from '../iconButton';
 import routes from '../../constants/routes.json';
+import {
+    AuthenticatedTemplate,
+    UnauthenticatedTemplate,
+    useMsal,
+} from "@azure/msal-react";
 
 const DetachedSidebar = () => {
     // Below styled route is hard coded and must be changed to a location value coming from local storage or url
     const styledRoute = 'Home';
     const [selected, setSelected] = useState(styledRoute);
+    const { instance } = useMsal();
+
+    let activeAccount;
+
+    if (instance) {
+        activeAccount = instance.getActiveAccount();
+    }
 
     const navigate = useNavigate();
 
@@ -22,6 +34,15 @@ const DetachedSidebar = () => {
         console.log("value", value);
         setSelected(value);
         navigate(path);
+    };
+
+    const handleLogoutPopup = () => {
+        instance
+            .logoutPopup({
+                mainWindowRedirectUri: "/", // redirects the top level app after logout
+                account: instance.getActiveAccount(),
+            })
+            .catch((error) => console.log(error));
     };
 
     return (
@@ -54,8 +75,16 @@ const DetachedSidebar = () => {
                             console.log("Hello");
                         }}
                     />
+
                 </Grid>
+
             </Grid>
+            <Button
+                sx={{ color: "pink" }}
+                onClick={() => handleLogoutPopup()}
+            >
+                Logout
+            </Button>
         </Paper>
     );
 };
