@@ -8,6 +8,7 @@ function UserCard({
   skills,
   experience,
   relocate,
+  width
 }) {
   const download = () => {
     console.log("download");
@@ -16,7 +17,7 @@ function UserCard({
     console.log("view");
   };
   return (
-    <Paper sx={{ padding: "20px" }}>
+    <Paper sx={{ padding: "20px",width:width }} >
       <Grid container>
         <Grid item xs={4}>
           <Box
@@ -31,11 +32,11 @@ function UserCard({
         <Grid item xs={8}>
           <Box sx={{ display: "flex", justifyContent: "space-between" }}>
             <Box>
-              <Box sx={{ fontSize: "24px", fontWeight: "500", color: "black" }}>
+              <Box sx={{ fontSize: "24px", fontWeight: "500", color: "black",mb:'10px' }}>
                 {name}
               </Box>
-              <Box>{location}</Box>
-              <Box sx={{ fontWeight: "500" }}>
+              <Box sx={{mb:'5px'}}>{location}</Box>
+              <Box sx={{ fontWeight: "500" ,mb:'10px'}}>
                 Certifications:{certifications}
               </Box>
               <Box
@@ -44,7 +45,9 @@ function UserCard({
                   borderRadius: "50px",
                   display: "grid",
                   placeItems: "center",
-                  color: "white",
+                  color: "black",
+                  border: "1px solid black",
+                  marginTop:'20px'
                 }}
                 onClick={view}
               >
@@ -52,12 +55,12 @@ function UserCard({
               </Box>
             </Box>
             <Box>
-              <Box>Skills:{skills}</Box>
-              <Box>Experience:{experience}</Box>
-              <Box sx={{ fontSize: "24px", fontWeight: "500", color: "black" }}>
+              <Box sx={{mb:'5px'}}>Skills:{skills}</Box>
+              <Box sx={{mb:'5px'}}>Experience:{experience}</Box>
+              <Box sx={{ fontSize: "24px", fontWeight: "500", color: "black",mb:'5px' }}>
                 Salary Expectation:{experience}
               </Box>
-              <Box>Willing to relocate:{relocate}</Box>
+              <Box sx={{mb:'5px'}}>Willing to relocate:{relocate}</Box>
               <Box
                 sx={{
                   padding: "10px",

@@ -7,6 +7,7 @@ import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { useNavigate } from "react-router-dom";
 import CustomModal from "./CustomModal";
 import { RecentlyViewed } from "./Cards";
+import UserCard from "./UserCard";
 
 const resumes = [
   {
@@ -129,17 +130,29 @@ function Search() {
     setValue(value);
   };
 
-  // const recentlyViewed = ['Manish Batchu', 'Dhoni', 'Virat Kohli']
+  const recentlyViewed = [
+    "Manish Batchu",
+    "Mahendra Singh Dhoni",
+    "Virat Kohli",
+    "Yuvraj Singh",
+  ];
 
   const navigate = useNavigate();
 
   return (
     <Box sx={{ height: "calc(99vh - 150px)" }}>
-      {/* <Box sx={{ display: 'flex' }}>
-				{recentlyViewed.map((profile) => (
-					<RecentlyViewed name={profile} />
-				))}
-			</Box> */}
+      {!clickedSearch && (
+        <>
+          <Box sx={{ fontSize: "18px", m: "0 0 50px 0" }}>Recent Searches</Box>
+          <Grid sx={{ display: "flex" }}>
+            {recentlyViewed.map((profile) => (
+              <Grid item xs={1.5}>
+                <RecentlyViewed name={profile} />
+              </Grid>
+            ))}
+          </Grid>
+        </>
+      )}
 
       <Grid container sx={{ mt: "15px" }}>
         <Grid item xs={clickedSearch ? 1.5 : 0}>
@@ -156,7 +169,6 @@ function Search() {
                 Nina
               </Box>
 
-              {/* <Box sx={{ mt: "20px", height: "1px", background: "grey" }} /> */}
             </>
           )}
         </Grid>
@@ -166,14 +178,10 @@ function Search() {
             sx={{
               display: "flex",
               flexDirection: "column",
-              // width: "90vw",
-              mt: clickedSearch ? "0px" : "200px",
+              mt: clickedSearch ? "0px" : "90px",
               justifyContent: !clickedSearch && "center",
               alignItems: !clickedSearch && "center",
             }}
-            // onClick={() => {
-            //   setOpenAutoFill(!openAutoFill);
-            // }}
           >
             {!clickedSearch && (
               <>
@@ -215,9 +223,6 @@ function Search() {
                   },
                 }}
                 value={value || ""}
-                // inputProps={{
-                //   autoComplete: "on",
-                // }}
                 onClick={openSuggestions}
                 onChange={onChange}
                 startAdornment={
@@ -292,24 +297,25 @@ function Search() {
             )} */}
 
             {value &&
-              (filteredResumes.length == 0 ? (
-                <Box>results not found</Box>
+              (filteredResumes.length === 0 ? (
+                <Box
+                  sx={{ m: "30px 0 0 0", fontSize: "24px" }}
+                >
+                  Results not found
+                </Box>
               ) : (
-                filteredResumes.map((resume, index) => (
+                filteredResumes.map((resume) => (
                   <Box
-                    key={index}
-                    sx={{
-                      // borderTop: "1px solid grey",
-                      // borderBottom: "1px solid grey",
-                      cursor: "pointer",
-                      padding: "10px",
-                    }}
                     onClick={() => handleOpen(resume.name)}
+                    sx={{ padding: "15px" }}
                   >
-                    <Box sx={{ fontWeight: "600", fontSize: "18px" }}>
-                      {resume.name}
-                    </Box>
-                    <Box sx={{ fontSize: "14px" }}> {resume.employer}</Box>
+                    <UserCard
+                      width="50%"
+                      name={resume.name}
+                      location={resume.city}
+                      certifications={resume.certifications}
+                      skills={resume.skills}
+                    />
                   </Box>
                 ))
               ))}

@@ -16,7 +16,6 @@ function Template({ title, screen }) {
           padding:'30px 0 0 20px',
           height:'100vh',
           width:'calc(100vw - 110px)',
-          border:'1px solid blue'
 
         }}
       >
