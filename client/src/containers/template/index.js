@@ -1,5 +1,5 @@
 import React from 'react';
-import { Grid, Typography } from '@mui/material';
+import { Grid, Typography, Box } from '@mui/material';
 import DetachedSidebar from '../../components/sideBar';
 
 function Template({ title, screen }) {
@@ -7,31 +7,32 @@ function Template({ title, screen }) {
         <div>
             <DetachedSidebar />
             <Grid
-                item
                 container
                 pl={15}
                 pr={4.875}
                 pt={'graph' ? (title ? 6.1 : 5.5) : ''}
                 pb="2rem"
                 sx={{ display: 'flex', flexDirection: 'column' }}
+                height='100vh'
             >
-                <Typography
-                    mb={3}
-                    sx={{
-                        fontSize: '32px',
-                        height: 'auto',
-                        width: 'fit-content',
-                        transition: 'padding-left 0.3s ease-in-out'
-                    }}
-                    id="titleText"
-                >
-                    {title}
-                </Typography>
-                <Grid sx={{ transition: 'padding-left 0.3s ease-in-out' }}>
+                <Box height='50px' mb='10px'>
+                    <Typography
+                        sx={{
+                            fontSize: '32px',
+                            height: '50px',
+                            width: 'fit-content',
+                            transition: 'padding-left 0.3s ease-in-out'
+                        }}
+                        id="titleText"
+                    >
+                        {title}
+                    </Typography>
+                </Box>
+                <Box sx={{ height: "calc(100% - 80px)", transition: 'padding-left 0.3s ease-in-out' }}>
                     {screen}
-                </Grid>
+                </Box>
             </Grid>
-        </div>
+        </div >
     );
 }
 
