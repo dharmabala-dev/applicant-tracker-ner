@@ -3,6 +3,7 @@ import { Paper, Grid, Typography } from '@mui/material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import './style.css';
 import HomeIcon from '../../assets/icons/home.svg';
+import UploadIcon from '../../assets/icons/upload.svg';
 import Icon from '../iconButton';
 import routes from '../../constants/routes.json';
 
@@ -33,7 +34,7 @@ const DetachedSidebar = () => {
                 borderRadius: '8px',
                 zIndex: 111
             }}>
-            <Grid container mt={2} justifyContent='center'>
+            <Grid container mt={2} justifyContent='center' flexDirection='column' alignItems='center'>
                 <Grid
                     id="homepage"
                     elevation={0}
@@ -49,6 +50,27 @@ const DetachedSidebar = () => {
                         src={HomeIcon}
                         status={selected === 'Home' ? 'active' : ''}
                         alt="homeIcon"
+                        type="pointer"
+                        clickHandler={() => {
+                            console.log("Hello");
+                        }}
+                    />
+                </Grid>
+                <Grid
+                    id="uploadpage"
+                    elevation={0}
+                    className={!checkSelected(routes?.UPLOAD) ? 'iconActive' : 'iconSelected'}
+                    marginTop={2}
+                    pt={0.3}
+                    onClick={() => onClickHandler('Upload', routes?.UPLOAD)}
+                    sx={{ cursor: 'pointer' }}
+                >
+                    <Icon
+                        padding="1px 0px 0px 0px"
+                        className="iconProp"
+                        src={UploadIcon}
+                        status={selected === 'Upload' ? 'active' : ''}
+                        alt="uploadIcon"
                         type="pointer"
                         clickHandler={() => {
                             console.log("Hello");

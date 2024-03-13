@@ -1,0 +1,49 @@
+import React from 'react';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+
+function UploadPage() {
+    return (
+        <React.Fragment>
+            <Grid container sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', height: '100%' }} >
+                <Typography sx={{ fontSize: '35px', fontWeight: 700 }}> Upload your resume </Typography>
+                <Typography sx={{ fontSize: '20px', marginBottom: '10px' }}> We currently only support resumes in PDF format 😄. Also ensure the file size is less than 5MB </Typography>
+                <Box
+                    display='flex'
+                    justifyContent='center'
+                    flexDirection='column'
+                    alignItems='center'
+                    sx={{
+                        height: '300px',
+                        width: '600px',
+                        border: '1px dashed gray',
+                        borderRadius: '15px',
+                        padding: '20px',
+                        borderSpacing: '26px'
+                    }}>
+                    <Typography sx={{ width: '80%', textAlign: 'center', fontSize: '20px', fontWeight: 700 }}>
+                        Drag and drop your resume here or choose a file from your device </Typography>
+                    <Button height='50px' sx={{
+                        backgroundColor: '#EEE',
+                        marginTop: '10px',
+                        width: '200px',
+                        border: '1px solid #DDD',
+                        fontSize: '15px',
+                        color: '#000',
+                        ":hover": {
+                            border: '1px solid #EEE',
+                            backgroundColor: '#DDD',
+                        }
+                    }}>
+                        Choose File
+                    </Button>
+                </Box>
+                <Typography sx={{ fontSize: '20px', marginTop: '10px', maxWidth: '600px', textAlign: 'center' }}> Pro Tip 💡: Resumes with detailed work experience and education help us to provide better search results </Typography>
+            </Grid>
+        </React.Fragment >
+    )
+}
+
+export default UploadPage

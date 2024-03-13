@@ -10,6 +10,8 @@ import NotFound from './containers/pageNotFound';
 import SearchResult from './containers/search_result';
 import Template from './containers/template';
 import Login from './containers/login';
+import UploadPage from './containers/upload';
+
 function AppRouter() {
     return (
         <Routes>
@@ -27,6 +29,9 @@ function AppRouter() {
             } />
             <Route exact path={routes?.LOGIN} element={
                 <Login />
+            } />
+            <Route exact path={routes?.UPLOAD} element={
+                <Template screen={<UploadPage />} title={`Profile Upload`} />
             } />
             <Route path="*" element={<NotFound />} />
         </Routes>
