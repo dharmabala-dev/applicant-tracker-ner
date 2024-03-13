@@ -7,17 +7,17 @@ import Button from '@mui/material/Button';
 function UploadPage() {
     return (
         <React.Fragment>
-            <Grid container sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', height: '100%' }} >
+            <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', height: '100%' }} >
                 <Typography sx={{ fontSize: '35px', fontWeight: 700 }}> Upload your resume </Typography>
-                <Typography sx={{ fontSize: '20px', marginBottom: '10px' }}> We currently only support resumes in PDF format 😄. Also ensure the file size is less than 5MB </Typography>
+                <Typography sx={{ fontSize: '16px', marginBottom: '20px', width: '700px', textAlign: 'center', }}> We currently only support resumes in PDF format 😄. Also ensure the file size is less than 5MB </Typography>
                 <Box
                     display='flex'
                     justifyContent='center'
                     flexDirection='column'
                     alignItems='center'
                     sx={{
-                        height: '300px',
-                        width: '600px',
+                        height: '200px',
+                        width: '500px',
                         border: '1px dashed gray',
                         borderRadius: '15px',
                         padding: '20px',
@@ -40,8 +40,8 @@ function UploadPage() {
                         Choose File
                     </Button>
                 </Box>
-                <Typography sx={{ fontSize: '20px', marginTop: '10px', maxWidth: '600px', textAlign: 'center' }}> Pro Tip 💡: Resumes with detailed work experience and education help us to provide better search results </Typography>
-            </Grid>
+                <Typography sx={{ fontSize: '16px', marginTop: '20px', maxWidth: '600px', textAlign: 'center' }}> Pro Tip 💡: Resumes with detailed work experience and education help us to provide better search results </Typography>
+            </Box>
         </React.Fragment >
     )
 }
