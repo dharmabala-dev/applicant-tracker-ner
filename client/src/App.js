@@ -6,7 +6,9 @@ import Backenddata from './components/Backenddata'
 import Upload from './components/Upload'
 import CandidatesTable from './components/CandidatesTable'
 import DetachedSidebar from './components/sideBar';
+import { ThemeProvider } from '@mui/material/styles';
 import Routes from './Routes';
+import theme from './constants/theme';
 
 //Auth Import
 import {
@@ -41,12 +43,14 @@ const MainContent = () => {
 
 const App = ({ instance }) => {
     return (
-        <MsalProvider instance={instance}>
-            {/* <AuthLayout>
+        <ThemeProvider theme={theme}>
+            <MsalProvider instance={instance}>
+                {/* <AuthLayout>
                 <MainContent />
             </AuthLayout>             */}
-            <Routes />
-        </MsalProvider>
+                <Routes />
+            </MsalProvider>
+        </ThemeProvider>
     );
 };
 
