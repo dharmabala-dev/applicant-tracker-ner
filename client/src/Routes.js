@@ -1,7 +1,7 @@
 /* eslint-disable import/no-named-as-default */
 import React, { useEffect, useState } from 'react';
 // import PropTypes from 'prop-types';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import routes from './constants/routes.json';
 import Home from './containers/Home';
 import About from './containers/About';
@@ -11,33 +11,29 @@ import SearchResult from './containers/search_result';
 import Template from './containers/template';
 import Login from './containers/login';
 import {
-    AuthenticatedTemplate,
-    UnauthenticatedTemplate,
     useMsal,
 } from "@azure/msal-react";
 
 function AppRouter() {
 
+    const location = useLocation();
+    const pathname = location?.pathname;
+    const navigate = useNavigate();
     const { instance } = useMsal();
-    const [active, setactive] = useState(false);
 
-    let activeAccount;
-
-    if (instance) {
-        activeAccount = instance.getActiveAccount();
-    }
-
-    const AuthCheck = () => {
-        if (activeAccount) {
-            setactive(true)
-        }
-        setactive(false)
-    }
     useEffect(() => {
-        AuthCheck()
-    }, [activeAccount]);
+        if (instance) {
+            const activeAccount = instance.getActiveAccount();
+            if (activeAccount) {
+                navigate(pathname)
+            } else {
+                navigate(routes?.LOGIN)
+            }
+        }
+    }, [pathname]);
+
     return (
-        active ? (<Routes>
+        <Routes>
             <Route exact path={routes?.HOME} element={
                 <Template screen={<Home />} title={`Welcome Back`} />
             } />
@@ -54,14 +50,7 @@ function AppRouter() {
                 <Login />
             } />
             <Route path="*" element={<NotFound />} />
-        </Routes>) : (
-            <Routes>
-                <Route exact path={routes?.LOGIN} element={
-                    <Login />
-                } />
-                <Route path="*" element={<Login />} />
-            </Routes>
-        )
+        </Routes>
     )
 }
 
