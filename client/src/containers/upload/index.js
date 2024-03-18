@@ -5,6 +5,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import { useDropzone } from 'react-dropzone'
 import { motion, AnimatePresence } from 'framer-motion';
+import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import Icon from '../../components/iconButton';
 import PDFIcon from '../../assets/icons/pdf.svg';
 import { stringReducer } from '../../utils';
@@ -28,6 +29,12 @@ function UploadPage() {
             }
         });
     }, []);
+
+    const handleDelete = (index) => {
+        const updatedFiles = [...files];
+        updatedFiles?.splice(index, 1);
+        setFiles(updatedFiles);
+    };
 
     const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
         accept: {
@@ -67,7 +74,7 @@ function UploadPage() {
                             <>
                                 <AnimatePresence mode="wait">
                                     <motion.div
-                                        key={files?.length > 0 || files?.length > 9}
+                                        key={(files?.length > 0 || files?.length > 9) && files?.length < 10}
                                         initial={{
                                             y: 2,
                                             opacity: 0
@@ -148,9 +155,19 @@ function UploadPage() {
                 <Typography sx={{ fontSize: '16px', marginTop: '20px', maxWidth: '600px', textAlign: 'center' }}> Pro Tip 💡: Resumes with detailed work experience and education help us to provide better search results </Typography>
             </Box>
             <Box sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'center', alignItems: 'center', height: '10%', maxWidth: '100%' }}>
-                {files?.map(file => (
+                {files?.map((file, index) => (
                     <Box sx={{ display: 'flex', flexDirection: 'column', width: '100px' }}>
-                        <Icon src={PDFIcon} display='flex' />
+                        <Tooltip title="Delete">
+                            <RemoveCircleOutlineIcon onClick={() => handleDelete(index)} sx={{
+                                position: 'relative',
+                                top: '5px',
+                                left: '75px',
+                                color: '#fe2318',
+                                fontSize: '20px',
+                                cursor: 'pointer'
+                            }} />
+                        </Tooltip>
+                        <Icon src={PDFIcon} display='flex' type='static' />
                         <Tooltip title={file?.name}>
                             <Typography fontSize={12} textAlign='center'>
                                 {stringReducer(file?.name, 10)}
