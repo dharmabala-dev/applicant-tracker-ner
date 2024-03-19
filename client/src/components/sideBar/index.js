@@ -1,34 +1,30 @@
-import React, { useState } from 'react';
-import { Paper, Grid, Typography, Button } from '@mui/material';
-import { useNavigate, useLocation } from 'react-router-dom';
-import './style.css';
-import HomeIcon from '../../assets/icons/home.svg';
-import Icon from '../iconButton';
-import SettingsIcon from "@mui/icons-material/Settings";
+import React, { useState } from "react";
+import { Paper, Grid, Box } from "@mui/material";
+import { useNavigate, useLocation } from "react-router-dom";
+import "./style.css";
+import HomeIcon from "../../assets/icons/home.svg";
+import Icon from "../iconButton";
 import PowerSettingsNewIcon from "@mui/icons-material/PowerSettingsNew";
-import SpaceDashboardIcon from "@mui/icons-material/SpaceDashboard";
-import SearchIcon from "@mui/icons-material/Search";
-import PeopleIcon from "@mui/icons-material/People";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+
 import InsightsIcon from "@mui/icons-material/Insights";
-import routes from '../../constants/routes.json';
+import routes from "../../constants/routes.json";
 import {
-    AuthenticatedTemplate,
-    UnauthenticatedTemplate,
-    useMsal,
+  AuthenticatedTemplate,
+  UnauthenticatedTemplate,
+  useMsal,
 } from "@azure/msal-react";
 
 const DetachedSidebar = () => {
-    // Below styled route is hard coded and must be changed to a location value coming from local storage or url
-    const styledRoute = 'Home';
-    const [selected, setSelected] = useState(styledRoute);
-    const { instance } = useMsal();
+  // Below styled route is hard coded and must be changed to a location value coming from local storage or url
+  const styledRoute = "Home";
+  const [selected, setSelected] = useState(styledRoute);
+  const { instance } = useMsal();
 
-    let activeAccount;
+  let activeAccount;
 
-    if (instance) {
-        activeAccount = instance.getActiveAccount();
-    }
+  if (instance) {
+    activeAccount = instance.getActiveAccount();
+  }
 
   const navigate = useNavigate();
 
@@ -43,57 +39,97 @@ const DetachedSidebar = () => {
     navigate(path);
   };
 
-    const handleLogoutPopup = () => {
-        instance
-            .logoutPopup({
-                mainWindowRedirectUri: "/", // redirects the top level app after logout
-                account: instance.getActiveAccount(),
-            })
-            .catch((error) => console.log(error));
-    };
+  const handleLogoutPopup = () => {
+    instance
+      .logoutPopup({
+        mainWindowRedirectUri: "/", // redirects the top level app after logout
+        account: instance.getActiveAccount(),
+      })
+      .catch((error) => console.log(error));
+  };
 
-    return (
-        <Paper square className="sidebar" data-testid="navbar"
-            sx={{
-                background: '#8c1cea',
-                boxShadow: '1px 1px 5px 1px rgba(0,0,0,0.2)',
-                margin: '5vh 10px 5vh 20px',
-                borderRadius: '8px',
-                zIndex: 111
-            }}>
-            <Grid container mt={2} justifyContent='center'>
-                <Grid
-                    id="homepage"
-                    elevation={0}
-                    className={!checkSelected(routes?.HOME) ? 'iconActive' : 'iconSelected'}
-                    marginTop={2}
-                    pt={0.3}
-                    onClick={() => onClickHandler('Home', routes?.HOME)}
-                    sx={{ cursor: 'pointer' }}
-                >
-                    <Icon
-                        padding="1px 0px 0px 0px"
-                        className="iconProp"
-                        src={HomeIcon}
-                        status={selected === 'Home' ? 'active' : ''}
-                        alt="homeIcon"
-                        type="pointer"
-                        clickHandler={() => {
-                            console.log("Hello");
-                        }}
-                    />
+  return (
+    <Paper
+      square
+      className="sidebar"
+      data-testid="navbar"
+      sx={{
+        background: "#8c1cea",
+        boxShadow: "1px 1px 5px 1px rgba(0,0,0,0.2)",
+        margin: "5vh 10px 5vh 20px",
+        borderRadius: "8px",
+        zIndex: 111,
+      }}
+    >
 
-                </Grid>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          height: "100%",
+        }}
+      >
+        <Grid
+          id="homepage"
+          elevation={0}
+          className={
+            !checkSelected(routes?.HOME) ? "iconActive" : "iconSelected"
+          }
+          marginTop={2}
+          pt={0.3}
+          onClick={() => onClickHandler("Home", routes?.HOME)}
+          sx={{ cursor: "pointer",marginBottom:'30px' }}
+        >
+          <Icon
+            padding="1px 0px 0px 0px"
+            className="iconProp"
+            src={HomeIcon}
+            status={selected === "Home" ? "active" : ""}
+            alt="homeIcon"
+            type="pointer"
+          />
+        </Grid>
 
-            </Grid>
-            <Button
-                sx={{ color: "pink" }}
-                onClick={() => handleLogoutPopup()}
-            >
-                Logout
-            </Button>
-        </Paper>
-    );
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            cursor: "pointer",
+          }}
+          onClick={() => onClickHandler("Dashboard", routes?.RESULTS)}
+        >
+          <InsightsIcon style={{ color: "white" }} />
+        </Box>
+      </Box>
+
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          height: "20%",
+          justifyContent: "space-evenly",
+        }}
+      >
+        <Box
+          className={
+            !checkSelected(routes?.RESULTS) ? "iconActive" : "iconSelected"
+          }
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            cursor: "pointer",
+          }}
+          onClick={() => handleLogoutPopup()}
+        >
+          <PowerSettingsNewIcon style={{ color: "white" }} />
+        </Box>
+      </Box>
+    </Paper>
+  );
 };
 
 export default DetachedSidebar;
