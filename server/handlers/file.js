@@ -1,4 +1,4 @@
-const { recognizeEntities } = require('./common');
+const { recognizeEntities, insertProfile } = require('./common');
 const fs = require('fs');
 const pdf = require('pdf-parse');
 const axios = require('axios');
@@ -37,11 +37,11 @@ async function blobDownload(blobName){
     return downloadedBuffer;
 }
 
-async function blobUpload(file){
-    const blockBlobClient = containerClient.getBlockBlobClient(file.originalname);
+async function blobUpload(file, blobName){
+    const blockBlobClient = containerClient.getBlockBlobClient(blobName);
     const uploadBlobResponse = await blockBlobClient.uploadData(file.buffer);
-    console.log(uploadBlobResponse.requestId);
-    return blobUrl+file.originalname;
+    //console.log(uploadBlobResponse.requestId);
+    return file.originalname+" uploaded sucessfully";
 }
 
 async function blobDelete(blobName){
@@ -63,47 +63,99 @@ module.exports = {
         extractTextFromPDF(req.file.buffer)
         .then((extractedText)=>{
             if(extractedText.trim()!=''){
-                blobUpload(req.file)
-                .then((blobUrl)=>{
-                    recognizeEntities(extractedText)
-                    .then((entities)=>{
-                    res.send({'url': blobUrl , 'file': req.file.originalname, 'result': entities});
-                });
+                recognizeEntities(extractedText)
+                //blobUpload(req.file)
+                .then((profile)=>{
+                    insertProfile(profile, req.file.originalname)
+                    //recognizeEntities(extractedText)
+                    .then((blobName)=>{
+                        if(!blobName.includes("already been uploaded")){
+                            blobUpload(req.file, blobName)
+                            //insertProfile(profile, req.file.originalname)
+                            .then((result)=>{
+                                res.send(result);
+                            })
+                            .catch((err)=>{
+                                res.send(err)
+                            });
+                        }
+                        else{
+                            res.send(blobName);
+                        }
+                    })
+                    .catch((err)=>{
+                        res.send(err)
+                    });
                 })
+                .catch((err)=>{
+                    res.send(err)
+                });
             }
             else{
                 res.send('File not supported')
             }
+        })
+        .catch((err)=>{
+            res.send(err)
         });
     },
 
     bulk_upload(req,res,next){
         let count = req.files.length;
-        const overallEntities = [];
+        const uploadedFiles = [];
+        const rejectedFiles = [];
+        const alreadyUploadedFiles = [];
         for(const file of req.files){
             extractTextFromPDF(file.buffer)
             .then((extractedText)=>{
                 if(extractedText.trim()!=''){
-                    blobUpload(file)
-                    .then((blobUrl)=>{
-                        recognizeEntities(extractedText)
-                        .then((entities)=>{
-                            overallEntities.push({'url': blobUrl , 'file': file.originalname, 'result': entities})
-                            count--;
-                            if(count==0){
-                                res.send(overallEntities);
+                    recognizeEntities(extractedText)
+                    //blobUpload(file)
+                    .then((profile)=>{
+                        insertProfile(profile, file.originalname)
+                        //recognizeEntities(extractedText)
+                        .then((blobName)=>{
+                            if(!blobName.includes("already been uploaded")){
+                                blobUpload(file, blobName)
+                                .then((result)=>{
+                                    uploadedFiles.push(file.originalname);
+                                    if(count==0){
+                                        res.send({uploadedFiles: uploadedFiles, alreadyUploadedFiles: alreadyUploadedFiles, rejectedFiles: rejectedFiles});
+                                    }
+                                })
+                                .catch((err)=>{
+                                    res.send(err)
+                                });
                             }
+                            else{
+                                alreadyUploadedFiles.push(file.originalname);
+                                if(count==0){
+                                    res.send({uploadedFiles: uploadedFiles, alreadyUploadedFiles: alreadyUploadedFiles, rejectedFiles: rejectedFiles});
+                                }
+                            }
+                            //overallEntities.push({'url': blobUrl , 'file': file.originalname, 'result': entities})
+                            count--;
+                            console.log(count + "||" + file.originalname);
+                        })
+                        .catch((err)=>{
+                            res.send(err)
                         });
                     })
+                    .catch((err)=>{
+                        res.send(err)
+                    });
                 }
                 else{
-                    overallEntities.push({'file': file.originalname , 'result' : 'unsupported file'})
+                    rejectedFiles.push(file.originalname)
                     count--;
-                    console.log(count);
+                    console.log(count + "||" + file.originalname);
                     if(count==0){
-                    res.send(overallEntities);
+                        res.send({uploadedFiles: uploadedFiles, alreadyUploadedFiles: alreadyUploadedFiles, rejectedFiles: rejectedFiles});
                     }
                 }
+            })
+            .catch((err)=>{
+                res.send(err)
             });
         }
     },

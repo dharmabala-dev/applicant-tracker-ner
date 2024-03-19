@@ -1,45 +1,203 @@
 const {textAnalyticsClient} = require('../config/azure');
+const pool = require('../config/database');
 
-function filterEntity(entities){
+function formatText(word){
+    let formattedText = "";
+    for(const part of word.split(" ")){
+        formattedText += part.charAt(0).toUpperCase() + part.slice(1).toLowerCase() + " ";
+    }
+    return formattedText.trim();
+}
+
+function filterExperience(profile){
+    const dateRanges=[];
+    const durations=[];
+    let count = profile.experience.length;
+    profile.name = profile.name.join('|');
+    profile.phonenumber = profile.phonenumber.join('|');
+    profile.email = profile.email.join('|');
+    for(const experience of profile.experience){
+        if(experience.subCategory=='DateRange'){
+            console.log(experience.text.split(/\D+/));
+            if(experience.text.split(/\D+/)!=null){
+                dateRanges.push(...experience.text.split(/\D+/));
+            }
+        }
+        if(experience.subCategory=='Duration'){
+            if(experience.text.match(/\+|\d+/g)!=null){
+                durations.push(...experience.text.match(/\+|\d+/g));
+            }
+        }
+        count--;
+    }
+    if(durations.length!=0 && count==0){
+        //console.log(durations.flatMap());
+        const maxIndex = durations.indexOf(`${Math.max(...durations.filter((item) => item!="+"))}`);
+        if(durations[maxIndex+1]=='+' && Number(durations[maxIndex])){
+            console.log(durations[maxIndex]);
+            profile.experience = durations[maxIndex]+"+"
+        }
+        else if(Number(durations[maxIndex])){
+            console.log(durations[maxIndex]);
+            profile.experience = durations[maxIndex];
+        }
+        else{
+            profile.experience = "undefined";
+        }
+    }
+    else if(dateRanges.length!=0 && count==0){
+        console.log(dateRanges);
+        console.log(Math.max(...dateRanges)+"||"+Math.min(...dateRanges))
+        if(Math.min(...dateRanges)!=0){
+            const expYears = Math.max(...dateRanges) - Math.min(...dateRanges);
+            //console.log(expYears);
+            profile.experience = expYears;
+        }
+        else{
+            profile.experience = "undefined";
+        }
+    }
+    else if(count==0){
+        profile.experience = "undefined";
+    }
+    return profile;
+}
+
+function filterSkill(skill){
+    return new Promise((resolve, reject) => {
+        pool.query('SELECT * FROM "Skill" WHERE LOWER("name") = $1 OR LOWER("name") LIKE $2 OR LOWER("name") LIKE $3 OR LOWER("name") LIKE $4 OR LOWER("name") LIKE $5', [skill.toLowerCase(),"%|"+skill.toLowerCase(),skill.toLowerCase()+"|%","%/"+skill.toLowerCase(),skill.toLowerCase()+"/%"], (err, result) => {
+            if (err) {
+                console.error('Error executing query', err);
+                reject(err);
+            } else {
+                if (result.rows.length !== 0) {
+                    resolve({ relevant: true, text: result.rows[0].name.includes("|") ? result.rows[0].name.split("|")[1] : result.rows[0].name, id: result.rows[0].id});
+                } else {
+                    resolve({ relevant: false, text: skill });
+                }
+            }
+        });
+    });
+}
+
+function filterRole(role){
+    return new Promise((resolve, reject) => {
+        pool.query('SELECT * FROM "Role" WHERE LOWER("name") = $1', [role.toLowerCase()], (err, result) => {
+            if (err) {
+                console.error('Error executing query', err);
+                reject(err);
+            } else {
+                if (result.rows.length !== 0) {
+                    //console.log(role+"||"+result.rows[0].name);
+                    resolve({ relevant: true, text: result.rows[0].name, id: result.rows[0].id});
+                } else {
+                    resolve({ relevant: false, text: role });
+                }
+            }
+        });
+    });
+}
+
+async function filterEntity(entities){
     const profile = {
-        'name':[],
-        'experience':[],
-        'skills':[],
-        'roles':[],
-        'phonenumber':[],
-        'email':[],
-        'entities':entities
+        name:[],
+        experience:[],
+        skills:[],
+        otherskills:[],
+        roles:[],
+        otherroles:[],
+        phonenumber:[],
+        email:[],
+        entities:entities
     }
     for(const entity of entities){
         switch (entity.category){
             case 'Person':
-                profile.name.push(entity.text+' || confidence: '+entity.confidenceScore);
+                if(!profile.name.includes(entity.text)){
+                    profile.name.push(entity.text);
+                }
                 break;
             case 'DateTime':
-                profile.experience.push(entity.text+' || type: '+entity.subCategory+' || confidence: '+entity.confidenceScore);
+                profile.experience.push(entity);
                 break;
             case 'Skill':
-                profile.skills.push(entity.text+' || type: '+entity.category+' || confidence: '+entity.confidenceScore);
+                for(const part of entity.text.split(/\s|\.|\-|(?<=[a-z][a-z])(?=[A-Z](?=\s|[A-Z]))/)){
+                    await filterSkill(part)
+                    .then(skill=>{
+                    if(skill.relevant){
+                        if(!profile.skills.map(skill=>skill.id).includes(skill.id)){
+                        profile.skills.push(skill);
+                        }
+                    }
+                    else{
+                        if(!profile.otherskills.includes(entity.text)){
+                        profile.otherskills.push(entity.text);
+                        }
+                    }
+                    })
+                }
                 break;
             case 'Product':
                 if(entity.subCategory=='Computing'){
-                    profile.skills.push(entity.text+' || type: '+entity.category+' || confidence: '+entity.confidenceScore); 
+                    for(const part of entity.text.split(/\s|\.|\-|(?<=[a-z][a-z])(?=[A-Z](?=\s|[A-Z]))/)){
+                        await filterSkill(part)
+                        .then(skill=>{
+                        if(skill.relevant){
+                            if(!profile.skills.map(skill=>skill.id).includes(skill.id)){
+                            profile.skills.push(skill);
+                            }
+                        }
+                        else{
+                            if(!profile.otherskills.includes(entity.text)){
+                            profile.otherskills.push(entity.text);
+                            }
+                        }
+                        })
+                        await filterRole(part)
+                        .then(role=>{
+                        role.text = formatText(entity.text);
+                        if(role.relevant){
+                            if(!profile.roles.map(role=>role.text).includes(role.text)){
+                            profile.roles.push(role);
+                            }
+                        }
+                        })
+                    }
                 }
                 break;
             case 'PersonType':
-                profile.roles.push(entity.text+' || confidence: '+entity.confidenceScore);
+                for(const part of entity.text.split(/\s|\.|\-|(?<=[a-z][a-z])(?=[A-Z](?=\s|[A-Z]))/).reverse()){
+                    await filterRole(part)
+                    .then(role=>{
+                    role.text = formatText(entity.text);
+                    if(role.relevant){
+                        if(!profile.roles.map(role=>role.text).includes(role.text)){
+                        profile.roles.push(role);
+                        }
+                    }
+                    else{
+                        if(!profile.otherroles.includes(role.text)&&!profile.roles.map(role=>role.text).includes(role.text)){
+                        profile.otherroles.push(role.text);
+                        }
+                    }
+                    })
+                }
                 break;
             case 'PhoneNumber':
-                profile.phonenumber.push(entity.text+' || confidence: '+entity.confidenceScore);
+                if(!profile.phonenumber.includes(entity.text)){
+                    profile.phonenumber.push(entity.text);
+                }
                 break;
             case 'Email':
-                profile.email.push(entity.text+' || confidence: '+entity.confidenceScore);
+                if(!profile.email.includes(entity.text)){
+                    profile.email.push(entity.text);
+                }
                 break;
             default:
                 break;
         }
     }
-    return profile;
+    return filterExperience(profile);
 }
 
 function splitParagraph(text, maxLength) {
@@ -70,6 +228,66 @@ async recognizeEntities(text) {
     const result = await textAnalyticsClient.recognizeEntities(textElements);
     const entities = result.flatMap(item => item.entities);
     return filterEntity(entities);
+},
+
+async insertProfile(profile, filename){
+    return new Promise((resolve, reject) => {
+        pool.query('SELECT * FROM "ProfileDetail" WHERE "FileName" = $1 AND "ProfileName" = $2',[filename, profile.name],(err, result)=>{
+            if (err) {
+                console.error('Error executing query', err);
+                reject(err);
+            } else {
+                if (result.rows.length !== 0) {
+                    resolve(result.rows[0].FileName+" already been uploaded.");
+                } else {
+                    pool.query('INSERT INTO "ProfileDetail"("ProfileName", "Experience", "OtherRoles", "OtherSkills", "FileName") VALUES($1, $2, $3, $4, $5) RETURNING "id"', [profile.name, profile.experience, profile.otherroles, profile.otherskills, filename], (err, result) => {
+                        if (err) {
+                            console.error('Error executing query', err);
+                            reject(err);
+                        } else {
+                            if (result.rows.length !== 0) {
+                                const profile_id = result.rows[0].id;
+                                let count = profile.skills.length+profile.roles.length;
+                                console.log(count);
+                                for(const skill of profile.skills){
+                                    pool.query('INSERT INTO "ProfileSkill"("profile_id", "skill_id") VALUES($1, $2)',[profile_id, skill.id],(err,result)=>{
+                                        if (err) {
+                                            console.error('Error executing query', err);
+                                            reject(err);
+                                        }
+                                        else{
+                                            count--;
+                                            console.log(count);
+                                            if(count==0){
+                                                resolve(filename.slice(0,-4)+"_"+profile_id+".pdf");
+                                            }
+                                        }
+                                    })
+                                }
+                                for(const role of profile.roles){
+                                    pool.query('INSERT INTO "ProfileRole"("profile_id", "role_id", "role_name") VALUES($1, $2, $3)',[profile_id, role.id, role.text],(err,result)=>{
+                                        if (err) {
+                                            console.error('Error executing query', err);
+                                            reject(err);
+                                        }
+                                        else{
+                                            count--;
+                                            console.log(count);
+                                            if(count==0){
+                                                resolve(filename.slice(0,-4)+"_"+profile_id+".pdf");
+                                            }
+                                        }
+                                    })
+                                }                              
+                            } else {
+                                resolve("Pingilikapilabi");
+                            }
+                        }
+                    });
+                }
+            }
+        })
+    });
 }
 }
 
