@@ -7,20 +7,24 @@ import {
 import Typography from '@mui/material/Typography';
 import MicrosoftLogo from '../../assets/icons/microsoftLogo.svg';
 import { loginRequest } from '../../authConfig';
+import { useNavigate } from 'react-router';
 
 function Login() {
     const { instance } = useMsal();
+    const navigate = useNavigate();
     let activeAccount;
 
     if (instance) {
         activeAccount = instance.getActiveAccount();
     }
-
     const handleSignIn = () => {
         instance
             .loginPopup({
                 ...loginRequest,
-                redirectUri: "",
+                redirectUri: "/Home",
+            })
+            .then(() => {
+                navigate("/Home");
             })
             .catch((error) => console.log(error));
     };
