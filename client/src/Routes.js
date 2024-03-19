@@ -20,11 +20,13 @@ function AppRouter() {
     const pathname = location?.pathname;
     const navigate = useNavigate();
     const { instance } = useMsal();
+    const [name, setname] = useState();
 
     useEffect(() => {
         if (instance) {
             const activeAccount = instance.getActiveAccount();
             if (activeAccount) {
+                setname(activeAccount.name)
                 navigate(pathname)
             } else {
                 navigate(routes?.LOGIN)
@@ -35,7 +37,7 @@ function AppRouter() {
     return (
         <Routes>
             <Route exact path={routes?.HOME} element={
-                <Template screen={<Home />} title={`Welcome Back`} />
+                <Template screen={<Home />} title={`Welcome Back ${name}`} />
             } />
             <Route exact path={routes?.ABOUT} element={
                 <Template screen={<About />} title={`About`} />
