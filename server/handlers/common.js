@@ -16,6 +16,8 @@ function filterExperience(profile){
     profile.name = profile.name.join('|');
     profile.phonenumber = profile.phonenumber.join('|');
     profile.email = profile.email.join('|');
+    profile.address = profile.address.length!=0 ? profile.address.join('|') : profile.city.join('|');
+    profile.city = profile.city.join('|');
     for(const experience of profile.experience){
         if(experience.subCategory=='DateRange'){
             console.log(experience.text.split(/\D+/));
@@ -42,7 +44,7 @@ function filterExperience(profile){
             profile.experience = durations[maxIndex];
         }
         else{
-            profile.experience = "undefined";
+            profile.experience = "";
         }
     }
     else if(dateRanges.length!=0 && count==0){
@@ -54,11 +56,11 @@ function filterExperience(profile){
             profile.experience = expYears;
         }
         else{
-            profile.experience = "undefined";
+            profile.experience = "";
         }
     }
     else if(count==0){
-        profile.experience = "undefined";
+        profile.experience = "";
     }
     return profile;
 }
@@ -102,6 +104,8 @@ async function filterEntity(entities){
     const profile = {
         name:[],
         experience:[],
+        address:[],
+        city:[],
         skills:[],
         otherskills:[],
         roles:[],
@@ -193,6 +197,16 @@ async function filterEntity(entities){
                     profile.email.push(entity.text);
                 }
                 break;
+            case 'Address':
+                if(!profile.address.includes(entity.text)&&entity.confidenceScore>=0.6){
+                    profile.address.push(entity.text);
+                }
+                break;
+            case 'Location':
+                if(!profile.city.includes(entity.text)&&(entity.subCategory=='GPE'||entity.subCategory=='City')&&entity.confidenceScore>=0.6){
+                    profile.city.push(entity.text);
+                }
+                break;
             default:
                 break;
         }
@@ -240,7 +254,7 @@ async insertProfile(profile, filename){
                 if (result.rows.length !== 0) {
                     resolve(result.rows[0].FileName+" already been uploaded.");
                 } else {
-                    pool.query('INSERT INTO "ProfileDetail"("ProfileName", "Experience", "OtherRoles", "OtherSkills", "FileName") VALUES($1, $2, $3, $4, $5) RETURNING "id"', [profile.name, profile.experience, profile.otherroles, profile.otherskills, filename], (err, result) => {
+                    pool.query('INSERT INTO "ProfileDetail"("ProfileName", "Experience", "Address", "City", "OtherRoles", "OtherSkills", "FileName") VALUES($1, $2, $3, $4, $5, $6, $7) RETURNING "id"', [profile.name, profile.experience, profile.address, profile.city, profile.otherroles, profile.otherskills, filename], (err, result) => {
                         if (err) {
                             console.error('Error executing query', err);
                             reject(err);

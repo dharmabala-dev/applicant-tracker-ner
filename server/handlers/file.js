@@ -40,7 +40,6 @@ async function blobDownload(blobName){
 async function blobUpload(file, blobName){
     const blockBlobClient = containerClient.getBlockBlobClient(blobName);
     const uploadBlobResponse = await blockBlobClient.uploadData(file.buffer);
-    //console.log(uploadBlobResponse.requestId);
     return file.originalname+" uploaded sucessfully";
 }
 
@@ -64,14 +63,11 @@ module.exports = {
         .then((extractedText)=>{
             if(extractedText.trim()!=''){
                 recognizeEntities(extractedText)
-                //blobUpload(req.file)
                 .then((profile)=>{
                     insertProfile(profile, req.file.originalname)
-                    //recognizeEntities(extractedText)
                     .then((blobName)=>{
                         if(!blobName.includes("already been uploaded")){
                             blobUpload(req.file, blobName)
-                            //insertProfile(profile, req.file.originalname)
                             .then((result)=>{
                                 res.send(result);
                             })
@@ -110,14 +106,13 @@ module.exports = {
             .then((extractedText)=>{
                 if(extractedText.trim()!=''){
                     recognizeEntities(extractedText)
-                    //blobUpload(file)
                     .then((profile)=>{
                         insertProfile(profile, file.originalname)
-                        //recognizeEntities(extractedText)
                         .then((blobName)=>{
                             if(!blobName.includes("already been uploaded")){
                                 blobUpload(file, blobName)
                                 .then((result)=>{
+                                    count--;
                                     uploadedFiles.push(file.originalname);
                                     if(count==0){
                                         res.send({uploadedFiles: uploadedFiles, alreadyUploadedFiles: alreadyUploadedFiles, rejectedFiles: rejectedFiles});
@@ -128,13 +123,12 @@ module.exports = {
                                 });
                             }
                             else{
+                                count--;
                                 alreadyUploadedFiles.push(file.originalname);
                                 if(count==0){
                                     res.send({uploadedFiles: uploadedFiles, alreadyUploadedFiles: alreadyUploadedFiles, rejectedFiles: rejectedFiles});
                                 }
                             }
-                            //overallEntities.push({'url': blobUrl , 'file': file.originalname, 'result': entities})
-                            count--;
                             console.log(count + "||" + file.originalname);
                         })
                         .catch((err)=>{
