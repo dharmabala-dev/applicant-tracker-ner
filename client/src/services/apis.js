@@ -2,7 +2,7 @@ import api from './Client';
 
 export const uploadSingleFile = (file) => {
     return api
-        .post(`${process.env.REACT_APP_ENDPOINT_URL}/file/upload`)
+        .post(`file/upload`)
         .then(payload => {
             return payload;
         });
@@ -10,7 +10,7 @@ export const uploadSingleFile = (file) => {
 
 export const uploadBatchFiles = (files) => {
     return api
-        .post(`${process.env.REACT_APP_ENDPOINT_URL}/file/bulkupload`)
+        .post(`file/bulkupload`)
         .then(payload => {
             return payload;
         });
