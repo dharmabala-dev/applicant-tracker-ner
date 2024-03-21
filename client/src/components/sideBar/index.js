@@ -87,7 +87,7 @@ const DetachedSidebar = () => {
           />
         </Grid>
 
-        <Box
+        {/* <Box
           sx={{
             display: "flex",
             justifyContent: "center",
@@ -97,7 +97,7 @@ const DetachedSidebar = () => {
           onClick={() => onClickHandler("Dashboard", routes?.RESULTS)}
         >
           <InsightsIcon style={{ color: "white" }} />
-        </Box>
+        </Box> */}
 
         <Grid
           id="uploadpage"
