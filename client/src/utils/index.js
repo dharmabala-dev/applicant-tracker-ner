@@ -1,0 +1,17 @@
+export const Capitalize = string => {
+    const firstLetter = string?.slice(0, 1);
+    // eslint-disable-next-line no-unsafe-optional-chaining
+    return firstLetter.toUpperCase() + string?.slice(1).toLowerCase();
+};
+
+export const stringReducer = (string, count) => {
+    const maxLength = count || 14;
+
+    let truncatedText = Capitalize(string)?.slice(0, maxLength);
+
+    if (truncatedText?.length < string?.length) {
+        truncatedText += '...';
+    }
+
+    return truncatedText; // Output: "This is a long text..."
+};

@@ -43,9 +43,16 @@ function Login() {
                             justifyContent: 'flex-start',
                             padding: '15px 20px',
                             width: '270px',
-                            height: '40px',
+                            height: '37px',
                             textTransform: 'none',
-                            borderRadius: '5px'
+                            fontSize: '15px',
+                            border: '1.3px solid #777',
+                            borderRadius: '3px',
+                            color: '#000',
+                            fontFamily: 'DM Sans',
+                            ":hover": {
+                                border: '1.3px solid #777'
+                            }
                         }}>
                         <img
                             src={MicrosoftLogo}

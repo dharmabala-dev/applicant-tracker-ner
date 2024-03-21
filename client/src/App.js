@@ -1,5 +1,7 @@
 import * as React from 'react'
+import { ThemeProvider } from '@mui/material/styles';
 import Routes from './Routes';
+import theme from './constants/theme';
 
 //Auth Import
 import {
@@ -9,9 +11,11 @@ import {
 
 const App = ({ instance }) => {
     return (
-        <MsalProvider instance={instance}>
-            <Routes />
-        </MsalProvider>
+        <ThemeProvider theme={theme}>
+            <MsalProvider instance={instance}>
+                <Routes />
+            </MsalProvider>
+        </ThemeProvider>
     );
 };
 

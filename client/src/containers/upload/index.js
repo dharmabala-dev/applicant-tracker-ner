@@ -1,0 +1,183 @@
+import React, { useCallback, useState } from 'react';
+import Tooltip from '@mui/material/Tooltip';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import { useDropzone } from 'react-dropzone'
+import { motion, AnimatePresence } from 'framer-motion';
+import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
+import Icon from '../../components/iconButton';
+import PDFIcon from '../../assets/icons/pdf.svg';
+import { stringReducer } from '../../utils';
+import Full from '../../assets/full.gif';
+
+function UploadPage() {
+
+    const [files, setFiles] = useState([]);
+
+    const onDrop = useCallback((acceptedFiles) => {
+        setFiles(prevFiles => {
+            if (prevFiles.length + acceptedFiles.length < 11) {
+                return [
+                    ...prevFiles,
+                    ...acceptedFiles.map(file =>
+                        Object.assign(file, { preview: URL.createObjectURL(file) })
+                    )
+                ];
+            } else {
+                return prevFiles; // Return previous files if limit is exceeded
+            }
+        });
+    }, []);
+
+    const handleDelete = (index) => {
+        const updatedFiles = [...files];
+        updatedFiles?.splice(index, 1);
+        setFiles(updatedFiles);
+    };
+
+    const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
+        accept: {
+            'application/pdf': [] //accept only PDF
+        },
+        noClick: true,
+        maxFiles: 10,
+        disabled: files?.length > 9,
+        onDrop,
+        maxSize: 1024 * 5000 //max size 5 mb
+    });
+
+    return (
+        <React.Fragment>
+            <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', height: '90%' }} >
+                <Typography sx={{ fontSize: '35px', fontWeight: 700 }}> Upload your resume </Typography>
+                <Typography sx={{ fontSize: '16px', marginBottom: '20px', width: '700px', textAlign: 'center', }}> We currently only support resumes in PDF format 😄. Also ensure the file size is less than 5MB.  (Max 10 files) </Typography>
+                <Box
+                    {...getRootProps()}
+                    display='flex'
+                    justifyContent='center'
+                    flexDirection='column'
+                    alignItems='center'
+                    sx={{
+                        height: '200px',
+                        width: '500px',
+                        border: '1px dashed gray',
+                        borderRadius: '15px',
+                        padding: '20px',
+                        borderSpacing: '26px'
+                    }}>
+                    <input {...getInputProps()} />
+                    {
+                        isDragActive ?
+                            <Typography sx={{ width: '80%', textAlign: 'center', fontSize: '20px', fontWeight: 700 }}>
+                                Drop your files here... </Typography> :
+                            <>
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={(files?.length > 0 || files?.length > 9) && files?.length < 10}
+                                        initial={{
+                                            y: 2,
+                                            opacity: 0
+                                        }}
+                                        animate={{ y: 0, opacity: 1 }}
+                                        exit={{ y: -7, opacity: 0 }}
+                                        transition={{ duration: 0.25 }}
+                                        style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            alignItems: 'center'
+                                        }}
+                                    >
+                                        {files?.length < 10 &&
+                                            <>
+                                                <Typography sx={{ width: '80%', textAlign: 'center', fontSize: '20px', fontWeight: 700 }}>
+                                                    Drag and drop your resume here or choose a file from your device </Typography>
+                                                <Button height='50px' onClick={open} sx={{
+                                                    backgroundColor: '#EEE',
+                                                    marginTop: '10px',
+                                                    width: '200px',
+                                                    border: '1px solid #DDD',
+                                                    fontSize: '15px',
+                                                    color: '#000',
+                                                    ":hover": {
+                                                        border: '1px solid #EEE',
+                                                        backgroundColor: '#DDD',
+                                                    }
+                                                }}>
+                                                    Choose Files
+                                                </Button>
+                                            </>
+                                        }
+                                        {files?.length > 9 &&
+                                            <motion.div
+                                                initial={{
+                                                    y: 2,
+                                                    opacity: 0
+                                                }}
+                                                animate={{ y: 0, opacity: 1 }}
+                                                exit={{ y: -7, opacity: 0 }}
+                                                transition={{ duration: 0.25 }}
+                                                style={{
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    alignItems: 'center'
+                                                }}
+                                            >
+                                                <>
+                                                    <Icon src={Full} />
+                                                    <Typography sx={{ width: '80%', textAlign: 'center', fontSize: '20px', fontWeight: 700 }}>
+                                                        I'm already full... please upload </Typography>
+                                                </>
+                                            </motion.div>
+                                        }
+                                        {files?.length > 0 &&
+                                            <Button height='50px'
+                                                sx={{
+                                                    backgroundColor: '#8c1cea',
+                                                    marginTop: '10px',
+                                                    width: '200px',
+                                                    border: '1px solid #DDD',
+                                                    fontSize: '15px',
+                                                    color: '#FFF',
+                                                    ":hover": {
+                                                        backgroundColor: '#8c1cea',
+                                                    }
+                                                }}>
+                                                Upload
+                                            </Button>
+                                        }
+                                    </motion.div>
+                                </AnimatePresence>
+                            </>
+                    }
+
+                </Box>
+                <Typography sx={{ fontSize: '16px', marginTop: '20px', maxWidth: '600px', textAlign: 'center' }}> Pro Tip 💡: Resumes with detailed work experience and education help us to provide better search results </Typography>
+            </Box>
+            <Box sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'center', alignItems: 'center', height: '10%', maxWidth: '100%' }}>
+                {files?.map((file, index) => (
+                    <Box sx={{ display: 'flex', flexDirection: 'column', width: '100px' }}>
+                        <Tooltip title="Delete">
+                            <RemoveCircleOutlineIcon onClick={() => handleDelete(index)} sx={{
+                                position: 'relative',
+                                top: '5px',
+                                left: '75px',
+                                color: '#fe2318',
+                                fontSize: '20px',
+                                cursor: 'pointer'
+                            }} />
+                        </Tooltip>
+                        <Icon src={PDFIcon} display='flex' type='static' />
+                        <Tooltip title={file?.name}>
+                            <Typography fontSize={12} textAlign='center'>
+                                {stringReducer(file?.name, 10)}
+                            </Typography>
+                        </Tooltip>
+                    </Box>
+                ))}
+            </Box>
+        </React.Fragment >
+    )
+}
+
+export default UploadPage
