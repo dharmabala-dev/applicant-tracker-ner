@@ -1,6 +1,5 @@
 {
-    "DEFAULT":"/",
-    "LOGIN":"/Login",
+    "LOGIN":"/",
     "HOME":"/Home",
     "ABOUT":"/About",
     "CONTACT":"/Contact",
