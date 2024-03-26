@@ -30,7 +30,7 @@ export const RecentlyViewed = ({ name }) => {
   return (
     <Box
       sx={{
-        border: "1px solid red",
+        border: "0px solid red",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",

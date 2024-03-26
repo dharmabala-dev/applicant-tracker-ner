@@ -44,20 +44,20 @@ export default createTheme({
     palette: {
         mode: 'light',
         text: {
-            primary: '#CBCBD7',
-            gray03: '#86869A',
-            secondary: '#FFFFFF',
-            gray04: '#F1F1F6',
-            failed: '#FF6464',
-            success: '#55D899',
-            running: '#DAC3FF',
-            link: 'rgba(174, 182, 255, 1)'
+            // primary: '#CBCBD7',
+            // gray03: '#86869A',
+            // secondary: '#FFFFFF',
+            // gray04: '#F1F1F6',
+            // failed: '#FF6464',
+            // success: '#55D899',
+            // running: '#DAC3FF',
+            // link: 'rgba(174, 182, 255, 1)'
         },
         secondary: {
             main: '#8B31FF'
         },
         background: {
-            paper: '#08081A',
+            // paper: '#08081A',
             default: '#08081A',
             blue03: '#303067',
             blue04: 'rgba(85, 82, 255, 1)',
@@ -152,240 +152,240 @@ export default createTheme({
             color: '#CBCBD7'
         }
     },
-    components: {
-        MuiCssBaseline: {
-            styleOverrides: {
-                body: {
-                    ...darkScrollbar()
-                }
-            }
-        },
-        MuiTableSortLabel: {
-            styleOverrides: {
-                root: {
-                    color: '#CBCBD7',
-                    '&:hover': {
-                        color: '#FFFFFF'
-                    },
-                    '&.Mui-active': {
-                        color: '#FFFFFF'
-                    }
-                }
-            }
-        },
-        MuiTableCell: {
-            styleOverrides: {
-                root: {
-                    padding: '0.1rem'
-                }
-            }
-        },
-        MuiTableRow: {
-            styleOverrides: {
-                root: {
-                    '& td': { border: 0 },
-                    height: '3.125rem',
-                    '&:hover': {
-                        background: '#1c1c46',
-                        '& td': { color: '#FFFFFF' }
-                    }
-                }
-            }
-        },
-        MuiTabPanel: {
-            styleOverrides: {
-                root: {
-                    padding: '0.375rem'
-                }
-            }
-        },
-        MuiButtonBase: {
-            defaultProps: {
-                // The props to apply
-                disableRipple: true // No more ripple, on the whole application 💣!,
-            }
-        },
-        MuiTooltip: {
-            defaultProps: {
-                // The props to apply
-                arrow: true
-            },
-            styleOverrides: {
-                tooltip: {
-                    backgroundColor: 'rgba(28, 28, 70, 0.7)',
-                    color: '#FAFAFA'
-                },
-                arrow: {
-                    color: 'rgba(28, 28, 70, 0.7)'
-                }
-            }
-        },
-        MuiCheckbox: {
-            styleOverrides: {
-                root: {
-                    padding: '0.25rem'
-                }
-            }
-        },
-        MuiIconButton: {
-            styleOverrides: {
-                root: {
-                    padding: '0px 3px 3.5px 3px'
-                }
-            }
-        },
-        MuiInput: {
-            styleOverrides: {
-                input: {
-                    '&::placeholder': {
-                        color: '#CBCBD7'
-                    }
-                }
-            }
-        },
-        MuiListItemText: {
-            styleOverrides: {
-                root: {
-                    backgroundColor: '#303067'
-                }
-            }
-        },
-        MuiButton: {
-            styleOverrides: {
-                outlined: {
-                    border: '1px solid #6473FF',
-                    borderRadius: '20px'
-                },
-                outlinedPrimary: {
-                    color: '#CBCBD7'
-                }
-            }
-        },
-        MuiCardHeader: {
-            styleOverrides: {
-                root: {
-                    padding: '10px'
-                }
-            }
-        },
-        MuiCardContent: {
-            styleOverrides: {
-                root: {
-                    padding: '15px',
-                    '&:last-child': {
-                        padding: '10px'
-                    }
-                }
-            }
-        },
-        MuiSnackbarContent: {
-            styleOverrides: {
-                root: {
-                    color: '#FAFAFA',
-                    backgroundColor: '#1c1c46',
-                    border: '1px solid #99daff'
-                }
-            }
-        },
-        MuiChip: {
-            styleOverrides: {
-                root: {
-                    backgroundColor: '#303067',
-                    border: '1px solid #1C1C46',
-                    fontSize: '0.75rem',
-                    borderRadius: '8px'
-                }
-            }
-        },
-        MuiListItem: {
-            styleOverrides: {
-                root: {
-                    backgroundColor: '#323267',
-                    cursor: 'pointer',
-                    '&:hover': {
-                        background: '#1C1C46',
-                        color: '#FFFFFF'
-                    }
-                }
-            }
-        },
-        MuiListItemButton: {
-            styleOverrides: {
-                root: {
-                    backgroundColor: '#323267',
-                    cursor: 'pointer',
-                    '&:hover': {
-                        background: '#1C1C46',
-                        color: '#FFFFFF'
-                    }
-                }
-            }
-        },
-        MuiList: {
-            styleOverrides: {
-                root: {
-                    padding: '0',
-                    backgroundColor: '#323267'
-                }
-            }
-        },
-        MuiMenuItem: {
-            defaultProps: {
-                divider: true
-            },
-            styleOverrides: {
-                root: {
-                    backgroundColor: '#323267',
-                    '&:hover': {
-                        background: '#1C1C46'
-                    },
-                    borderBottom: '1px solid #1C1C46'
-                }
-            }
-        },
-        MuiMenu: {
-            styleOverrides: {
-                // paper: {
-                // 	borderRadius: '6rem'
-                // },
-                list: {
-                    padding: '0'
-                }
-            }
-        },
-        MuiTab: {
-            styleOverrides: {
-                root: {
-                    color: '#CBCBD7',
-                    '&.Mui-selected': {
-                        color: '#AEB6FF',
-                        fontWeight: 700
-                    }
-                }
-            }
-        },
-        MuiTabs: {
-            styleOverrides: {
-                indicator: {
-                    backgroundColor: '#AEB6FF'
-                }
-            }
-        },
-        MuiPaginationItem: {
-            styleOverrides: {
-                root: {
-                    '&.Mui-selected': {
-                        backgroundColor: '#1C1C46',
-                        color: '#fafafa',
-                        border: '1px solid #AEB6FF'
-                    }
-                }
-            }
-        },
-        MuiUseMediaQuery: {
-            defaultProps: {
-                noSsr: true
-            }
-        }
-    }
+    // components: {
+    //     MuiCssBaseline: {
+    //         styleOverrides: {
+    //             body: {
+    //                 ...darkScrollbar()
+    //             }
+    //         }
+    //     },
+    //     MuiTableSortLabel: {
+    //         styleOverrides: {
+    //             root: {
+    //                 color: '#CBCBD7',
+    //                 '&:hover': {
+    //                     color: '#FFFFFF'
+    //                 },
+    //                 '&.Mui-active': {
+    //                     color: '#FFFFFF'
+    //                 }
+    //             }
+    //         }
+    //     },
+    //     MuiTableCell: {
+    //         styleOverrides: {
+    //             root: {
+    //                 padding: '0.1rem'
+    //             }
+    //         }
+    //     },
+    //     MuiTableRow: {
+    //         styleOverrides: {
+    //             root: {
+    //                 '& td': { border: 0 },
+    //                 height: '3.125rem',
+    //                 '&:hover': {
+    //                     background: '#1c1c46',
+    //                     '& td': { color: '#FFFFFF' }
+    //                 }
+    //             }
+    //         }
+    //     },
+    //     MuiTabPanel: {
+    //         styleOverrides: {
+    //             root: {
+    //                 padding: '0.375rem'
+    //             }
+    //         }
+    //     },
+    //     MuiButtonBase: {
+    //         defaultProps: {
+    //             // The props to apply
+    //             disableRipple: true // No more ripple, on the whole application 💣!,
+    //         }
+    //     },
+    //     MuiTooltip: {
+    //         defaultProps: {
+    //             // The props to apply
+    //             arrow: true
+    //         },
+    //         styleOverrides: {
+    //             tooltip: {
+    //                 backgroundColor: 'rgba(28, 28, 70, 0.7)',
+    //                 color: '#FAFAFA'
+    //             },
+    //             arrow: {
+    //                 color: 'rgba(28, 28, 70, 0.7)'
+    //             }
+    //         }
+    //     },
+    //     MuiCheckbox: {
+    //         styleOverrides: {
+    //             root: {
+    //                 padding: '0.25rem'
+    //             }
+    //         }
+    //     },
+    //     MuiIconButton: {
+    //         styleOverrides: {
+    //             root: {
+    //                 padding: '0px 3px 3.5px 3px'
+    //             }
+    //         }
+    //     },
+    //     MuiInput: {
+    //         styleOverrides: {
+    //             input: {
+    //                 '&::placeholder': {
+    //                     color: '#CBCBD7'
+    //                 }
+    //             }
+    //         }
+    //     },
+    //     MuiListItemText: {
+    //         styleOverrides: {
+    //             root: {
+    //                 backgroundColor: '#303067'
+    //             }
+    //         }
+    //     },
+    //     MuiButton: {
+    //         styleOverrides: {
+    //             outlined: {
+    //                 border: '1px solid #6473FF',
+    //                 borderRadius: '20px'
+    //             },
+    //             outlinedPrimary: {
+    //                 color: '#CBCBD7'
+    //             }
+    //         }
+    //     },
+    //     MuiCardHeader: {
+    //         styleOverrides: {
+    //             root: {
+    //                 padding: '10px'
+    //             }
+    //         }
+    //     },
+    //     MuiCardContent: {
+    //         styleOverrides: {
+    //             root: {
+    //                 padding: '15px',
+    //                 '&:last-child': {
+    //                     padding: '10px'
+    //                 }
+    //             }
+    //         }
+    //     },
+    //     MuiSnackbarContent: {
+    //         styleOverrides: {
+    //             root: {
+    //                 color: '#FAFAFA',
+    //                 backgroundColor: '#1c1c46',
+    //                 border: '1px solid #99daff'
+    //             }
+    //         }
+    //     },
+    //     MuiChip: {
+    //         styleOverrides: {
+    //             root: {
+    //                 backgroundColor: '#303067',
+    //                 border: '1px solid #1C1C46',
+    //                 fontSize: '0.75rem',
+    //                 borderRadius: '8px'
+    //             }
+    //         }
+    //     },
+    //     MuiListItem: {
+    //         styleOverrides: {
+    //             root: {
+    //                 backgroundColor: '#323267',
+    //                 cursor: 'pointer',
+    //                 '&:hover': {
+    //                     background: '#1C1C46',
+    //                     color: '#FFFFFF'
+    //                 }
+    //             }
+    //         }
+    //     },
+    //     MuiListItemButton: {
+    //         styleOverrides: {
+    //             root: {
+    //                 backgroundColor: '#323267',
+    //                 cursor: 'pointer',
+    //                 '&:hover': {
+    //                     background: '#1C1C46',
+    //                     color: '#FFFFFF'
+    //                 }
+    //             }
+    //         }
+    //     },
+    //     MuiList: {
+    //         styleOverrides: {
+    //             root: {
+    //                 padding: '0',
+    //                 backgroundColor: '#323267'
+    //             }
+    //         }
+    //     },
+    //     MuiMenuItem: {
+    //         defaultProps: {
+    //             divider: true
+    //         },
+    //         styleOverrides: {
+    //             root: {
+    //                 backgroundColor: '#323267',
+    //                 '&:hover': {
+    //                     background: '#1C1C46'
+    //                 },
+    //                 borderBottom: '1px solid #1C1C46'
+    //             }
+    //         }
+    //     },
+    //     MuiMenu: {
+    //         styleOverrides: {
+    //             // paper: {
+    //             // 	borderRadius: '6rem'
+    //             // },
+    //             list: {
+    //                 padding: '0'
+    //             }
+    //         }
+    //     },
+    //     MuiTab: {
+    //         styleOverrides: {
+    //             root: {
+    //                 color: '#CBCBD7',
+    //                 '&.Mui-selected': {
+    //                     color: '#AEB6FF',
+    //                     fontWeight: 700
+    //                 }
+    //             }
+    //         }
+    //     },
+    //     MuiTabs: {
+    //         styleOverrides: {
+    //             indicator: {
+    //                 backgroundColor: '#AEB6FF'
+    //             }
+    //         }
+    //     },
+    //     MuiPaginationItem: {
+    //         styleOverrides: {
+    //             root: {
+    //                 '&.Mui-selected': {
+    //                     backgroundColor: '#1C1C46',
+    //                     color: '#fafafa',
+    //                     border: '1px solid #AEB6FF'
+    //                 }
+    //             }
+    //         }
+    //     },
+    //     MuiUseMediaQuery: {
+    //         defaultProps: {
+    //             noSsr: true
+    //         }
+    //     }
+    // }
 });
