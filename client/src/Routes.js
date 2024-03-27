@@ -18,13 +18,14 @@ function AppRouter() {
   const pathname = location?.pathname;
   const navigate = useNavigate();
   const { instance } = useMsal();
-  const [name, setname] = useState();
+  const [name, setName] = useState();
 
   useEffect(() => {
     if (instance) {
-      const activeAccount = instance.getActiveAccount();
+      const activeAccount = instance?.getActiveAccount();
       if (activeAccount) {
-        setname(activeAccount.name);
+        setName(activeAccount?.name);
+        localStorage.setItem('Username', activeAccount?.name);
         navigate(pathname);
       } else {
         navigate(routes?.LOGIN);

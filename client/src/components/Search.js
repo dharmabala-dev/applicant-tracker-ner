@@ -107,9 +107,6 @@ function Search() {
   };
   useEffect(() => {
     tags(arr);
-    console.log("search arr:", arr);
-    console.log("tags", tagsFromInput);
-    console.log("value", value);
     searchResumes();
   }, [value]);
 
@@ -123,7 +120,6 @@ function Search() {
 
   const openSuggestions = () => {
     setOpenAutoFill(!openAutoFill);
-    console.log("openAutoFill");
   };
 
   const clickSuggestion = (value) => {
@@ -131,10 +127,10 @@ function Search() {
   };
 
   const recentlyViewed = [
-    "Manish Batchu",
-    "Mahendra Singh Dhoni",
-    "Virat Kohli",
-    "Yuvraj Singh",
+    "Xavi Hernández",
+    "Thomas Tuchel",
+    "Jurgen Klopp",
+    "Pep Guardiola",
   ];
 
   const navigate = useNavigate();

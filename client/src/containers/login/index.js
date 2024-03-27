@@ -17,13 +17,19 @@ function Login() {
     if (instance) {
         activeAccount = instance.getActiveAccount();
     }
+
+    const addUser = () => {
+
+    };
+
     const handleSignIn = () => {
         instance
             .loginPopup({
                 ...loginRequest,
                 redirectUri: "/Home",
             })
-            .then(() => {
+            .then((res) => {
+                console.log("Res:", res);
                 navigate("/Home");
             })
             .catch((error) => console.log(error));
