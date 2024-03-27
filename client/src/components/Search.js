@@ -174,7 +174,7 @@ function Search() {
             sx={{
               display: "flex",
               flexDirection: "column",
-              mt: clickedSearch ? "0px" : "90px",
+              mt: clickedSearch ? "0px" : "30px",
               justifyContent: !clickedSearch && "center",
               alignItems: !clickedSearch && "center",
             }}
