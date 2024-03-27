@@ -4,18 +4,18 @@ import DetachedSidebar from "../../components/sideBar";
 
 function Template({ title, screen }) {
   return (
-    <Box sx={{ display: "flex",position:'relative' }}>
+    <Box sx={{ display: "flex", position: 'relative' }}>
       <DetachedSidebar />
       <Grid
         container
         sx={{
           display: "flex",
           flexDirection: "column",
-          position:'absolute',
-          left:'110px',
-          padding:'30px 0 0 20px',
-          height:'100vh',
-          width:'calc(100vw - 110px)',
+          position: 'absolute',
+          left: '110px',
+          padding: '50px 0 0 38px',
+          height: '100vh',
+          width: 'calc(100vw - 110px)',
 
         }}
       >

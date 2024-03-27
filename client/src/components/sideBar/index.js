@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Paper, Grid, Box } from "@mui/material";
+import { Paper, Grid, Box, Tooltip } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import "./style.css";
 import HomeIcon from "../../assets/icons/home.svg";
@@ -66,27 +66,29 @@ const DetachedSidebar = () => {
           height: "100%",
         }}
       >
-        <Grid
-          id="homepage"
-          elevation={0}
-          className={
-            !checkSelected(routes?.HOME) ? "iconActive" : "iconSelected"
-          }
-          marginTop={2}
-          pt={0.3}
-          onClick={() => onClickHandler("Home", routes?.HOME)}
-          sx={{ cursor: "pointer", marginBottom: "30px" }}
-        >
-          <Icon
-            padding="1px 0px 0px 0px"
-            className="iconProp"
-            src={HomeIcon}
-            status={selected === "Home" ? "active" : ""}
-            alt="homeIcon"
-            type="pointer"
-          />
-        </Grid>
+        <Tooltip title="Home" placement="right">
 
+          <Grid
+            id="homepage"
+            elevation={0}
+            className={
+              !checkSelected(routes?.HOME) ? "iconActive" : "iconSelected"
+            }
+            marginTop={2}
+            pt={0.3}
+            onClick={() => onClickHandler("Home", routes?.HOME)}
+            sx={{ cursor: "pointer", marginBottom: "30px" }}
+          >
+            <Icon
+              padding="1px 0px 0px 0px"
+              className="iconProp"
+              src={HomeIcon}
+              status={selected === "Home" ? "active" : ""}
+              alt="homeIcon"
+              type="pointer"
+            />
+          </Grid>
+        </Tooltip>
         {/* <Box
           sx={{
             display: "flex",
@@ -98,30 +100,31 @@ const DetachedSidebar = () => {
         >
           <InsightsIcon style={{ color: "white" }} />
         </Box> */}
-
-        <Grid
-          id="uploadpage"
-          elevation={0}
-          className={
-            !checkSelected(routes?.UPLOAD) ? "iconActive" : "iconSelected"
-          }
-          marginTop={2}
-          pt={0.3}
-          onClick={() => onClickHandler("Upload", routes?.UPLOAD)}
-          sx={{ cursor: "pointer" }}
-        >
-          <Icon
-            padding="1px 0px 0px 0px"
-            className="iconProp"
-            src={UploadIcon}
-            status={selected === "Upload" ? "active" : ""}
-            alt="uploadIcon"
-            type="pointer"
-            clickHandler={() => {
-              console.log("Hello");
-            }}
-          />
-        </Grid>
+        <Tooltip title="Upload" placement="right">
+          <Grid
+            id="uploadpage"
+            elevation={0}
+            className={
+              !checkSelected(routes?.UPLOAD) ? "iconActive" : "iconSelected"
+            }
+            marginTop={2}
+            pt={0.3}
+            onClick={() => onClickHandler("Upload", routes?.UPLOAD)}
+            sx={{ cursor: "pointer" }}
+          >
+            <Icon
+              padding="1px 0px 0px 0px"
+              className="iconProp"
+              src={UploadIcon}
+              status={selected === "Upload" ? "active" : ""}
+              alt="uploadIcon"
+              type="pointer"
+              clickHandler={() => {
+                console.log("Hello");
+              }}
+            />
+          </Grid>
+        </Tooltip>
       </Box>
 
       <Box
@@ -133,20 +136,22 @@ const DetachedSidebar = () => {
           justifyContent: "space-evenly",
         }}
       >
-        <Box
-          className={
-            !checkSelected(routes?.RESULTS) ? "iconActive" : "iconSelected"
-          }
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            cursor: "pointer",
-          }}
-          onClick={() => handleLogoutPopup()}
-        >
-          <PowerSettingsNewIcon style={{ color: "white" }} />
-        </Box>
+        <Tooltip title="Logout" placement="right">
+          <Box
+            className={
+              !checkSelected(routes?.RESULTS) ? "iconActive" : "iconSelected"
+            }
+            sx={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              cursor: "pointer",
+            }}
+            onClick={() => handleLogoutPopup()}
+          >
+            <PowerSettingsNewIcon style={{ color: "white" }} />
+          </Box>
+        </Tooltip>
       </Box>
     </Paper>
   );
