@@ -52,12 +52,13 @@ function Login() {
                             height: '37px',
                             textTransform: 'none',
                             fontSize: '15px',
-                            border: '1.3px solid #777',
+                            // border: '1.3px solid #777',
                             borderRadius: '3px',
-                            color: '#000',
+                            // color: '#000',
                             fontFamily: 'DM Sans',
                             ":hover": {
-                                border: '1.3px solid #777'
+                                // border: '1.3px solid #84cdee',
+                                background: '#edf7fc'
                             }
                         }}>
                         <img
