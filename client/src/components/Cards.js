@@ -25,7 +25,7 @@ export const RecentlyViewed = ({ name }) => {
   const array = name.split(" ");
   const avatar = array.map((str) => str.charAt(0)).join("");
 
-  const colors = ["red", "cyan", "green", "brown", "pink"];
+  const colors = ["#ff9b9b", "#6BC7C5", "#F7Bf81", "#e3ffd7", "#ddc2ff", "#cdd3ff", "#ffdcf1", '#eed7a1', '#f7efd2', '#b9e2f5'];
 
   return (
     <Box
