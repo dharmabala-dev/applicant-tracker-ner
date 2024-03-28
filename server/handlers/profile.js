@@ -1,0 +1,304 @@
+const {deleteProfile, searchProfile, updateProfile, recognizeEntities} = require('./common');
+const pdf = require('pdf-parse');
+const {containerClient, blobUrl} = require('../config/azure');
+const pool = require('../config/database');
+
+async function blobDelete(blobName){
+    const blobClient = containerClient.getBlobClient(blobName);
+    await blobClient.delete({deleteSnapshots: 'include'});
+}
+
+async function extractTextFromPDF(fileBuffer) {
+    try {
+      const data = await pdf(fileBuffer);
+      return data.text.replace(/\s+/g, ' ');
+    } catch (error) {
+      throw error;
+    }
+}
+
+async function blobUpload(file, blobName){
+    const blockBlobClient = containerClient.getBlockBlobClient(blobName);
+    const uploadBlobResponse = await blockBlobClient.uploadData(file.buffer);
+    return file.originalname;
+}
+
+function filterSkill(skill){
+    return new Promise((resolve, reject) => {
+        pool.query('SELECT * FROM "Skill" WHERE LOWER("name") = $1 OR LOWER("name") LIKE $2 OR LOWER("name") LIKE $3 OR LOWER("name") LIKE $4 OR LOWER("name") LIKE $5', [skill.toLowerCase(),"%|"+skill.toLowerCase(),skill.toLowerCase()+"|%","%/"+skill.toLowerCase(),skill.toLowerCase()+"/%"], (err, result) => {
+            if (err) {
+                console.error('Error executing query', err);
+                reject(err);
+            } else {
+                if (result.rows.length !== 0) {
+                    resolve({relevant: true, skill_id: result.rows[0].id});
+                } else {
+                    resolve({relevant: false});
+                }
+            }
+        });
+    });
+}
+
+function filterRole(role, actualrole){
+    return new Promise((resolve, reject) => {
+        pool.query('SELECT * FROM "Role" WHERE LOWER("name") = $1', [role.toLowerCase()], (err, result) => {
+            if (err) {
+                console.error('Error executing query', err);
+                reject(err);
+            } else {
+                if (result.rows.length !== 0) {
+                    resolve({ relevant: true, role_name: actualrole, role_id: result.rows[0].id});
+                } else {
+                    resolve({ relevant: false, role_name: actualrole });
+                }
+            }
+        });
+    });
+}
+
+function addNewSkill(skill){
+    return new Promise((resolve, reject) => {
+        pool.query('INSERT INTO "Skill"("name") VALUES($1) RETURNING "id"', [skill], (err, result) => {
+            if (err) {
+                console.error('Error executing query', err);
+                reject(err);
+            } else {
+                if (result.rows.length !== 0) {
+                    console.log(`New Skill Added:`,result.rows[0]);
+                    resolve({skill_id: result.rows[0].id});
+                } else {
+                    reject(err);
+                }
+            }
+        });
+    })
+}
+
+function addNewRole(role){
+    return new Promise((resolve, reject) => {
+        pool.query('INSERT INTO "Role"("name") VALUES($1) RETURNING *', [role], (err, result) => {
+            if (err) {
+                console.error('Error executing query', err);
+                reject(err);
+            } else {
+                if (result.rows.length !== 0) {
+                    console.log(`New Role Added:`,result.rows[0]);
+                    resolve({role_name: result.rows[0].name, role_id: result.rows[0].id});
+                } else {
+                    reject(err);
+                }
+            }
+        });
+    })
+}
+
+function formatText(word){
+    let formattedText = "";
+    for(const part of word.split(" ")){
+        formattedText += part.charAt(0).toUpperCase() + part.slice(1).toLowerCase() + " ";
+    }
+    return formattedText.trim();
+}
+
+async function editSkillAndRole(profile){
+    const skills = profile.skills.filter((skill)=>{if(skill.skill_id){return skill}});
+    const newskills = profile.skills.filter((skill)=>{if(!skill.skill_id){return skill}})
+    const roles = [];
+    profile.roles = profile.roles.map(role => formatText(role));
+    let counter = profile.roles.length + newskills.length;
+    for(const newskill of newskills){
+        let parts = newskill.name.split(/\s|\.|\-|(?<=[a-z][a-z])(?=[A-Z](?=\s|[A-Z]))/)
+        let count = parts.length;
+        let added = false;
+        counter--;
+        for(const part of parts){
+            await filterSkill(part)
+            .then(skill=>{
+                if(!skills.map(skill=>skill.skill_id).includes(skill.skill_id)&&skill.relevant){
+                skills.push(skill);
+                added=true;
+                }
+            })
+            count--;
+            if(counter===0&&added){
+                profile.skills = skills;
+                profile.roles = roles;
+                return profile;
+            }
+            if(added){
+                break;
+            }
+            if(count===0&&!added){
+                let skill = parts.length > 1 ? newskill.name+"|"+parts[0] : newskill.name
+                await addNewSkill(skill)
+                .then(skill=>{
+                    if(!skills.map(skill=>skill.skill_id).includes(skill.skill_id)){
+                    skills.push(skill);
+                    }
+                    if(counter===0){
+                        profile.skills = skills;
+                        profile.roles = roles;
+                        return profile;
+                    }
+                })
+            }
+        }
+    }
+    for(const newrole of profile.roles){
+        let parts = newrole.split(/\s|\.|\-|(?<=[a-z][a-z])(?=[A-Z](?=\s|[A-Z]))/)
+        let count = parts.length;
+        let added = false;
+        counter--;
+        for(const part of parts.reverse()){
+            await filterRole(part, newrole)
+            .then(role=>{
+                if(!roles.map(role=>role.role_name).includes(role.role_name)&&role.relevant){
+                roles.push(role);
+                added=true;
+                }
+            })
+            count--;
+            if(counter===0&&added){
+                profile.skills = skills;
+                profile.roles = roles;
+                return profile;
+            }
+            if(added){
+                break;
+            }
+            if(count===0&&!added){
+                await addNewRole(newrole)
+                .then(role=>{
+                    if(!roles.map(role=>role.role_name).includes(role.role_name)){
+                    roles.push(role);
+                    }
+                    if(counter===0){
+                        profile.skills = skills;
+                        profile.roles = roles;
+                        return profile;
+                    }
+                })
+            }
+        }
+    }
+    return profile;
+}
+
+module.exports = {
+    getprofile(req, res, next) {
+        if(req.query.id){
+            searchProfile({id:req.query.id})
+            .then((profile)=>{
+                if(profile.length!=0){
+                    res.send(profile);
+                }
+                else{
+                    res.status(404).send(`No record is found for id:${req.query.id}`)
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                res.status(400).send(error);
+            });
+        }
+        else{
+            searchProfile({id:''})
+            .then((profile)=>{
+                res.send(profile);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                res.status(500).send(error);
+            });
+        }
+    },
+
+    deleteprofile(req, res, next) {
+        deleteProfile(req.body.id)
+        .then((blobname)=>{
+            if(blobname){
+                blobDelete(blobname)
+                .then(()=>{
+                    res.send('Deleted successfully');
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    res.status(404).send(`Blobname:"${blobname}" not found.`);
+                });
+            }
+            else{
+                res.status(404).send(`ProfileID:${req.body.id} not found!!!`);
+            }
+        })
+        .catch(error => {
+            res.status(404).send(`ProfileID:${req.body.id} not found!!!`);
+        });
+    },
+
+    updateprofile(req, res, next){
+        extractTextFromPDF(req.file.buffer)
+        .then((extractedText)=>{
+            if(extractedText.trim()!=''){
+                recognizeEntities(extractedText)
+                .then((profile)=>{
+                    updateProfile(profile, req.params.id, req.file.originalname)
+                    .then((blob)=>{
+                        blobDelete(blob.oldname)
+                        .then(()=>{
+                            blobUpload(req.file, blob.newname)
+                            .then((result)=>{
+                                res.send(result+" updated sucessfully");
+                            })
+                            .catch((err)=>{
+                                res.status(500).send(err)
+                            });
+                        })
+                        .catch(error => {
+                            res.status(404).send(`Blobname:"${blob.oldname}" not found.`);
+                        });
+                    })
+                    .catch((err)=>{
+                        res.status(500).send(err)
+                    });
+                })
+                .catch((err)=>{
+                    res.status(500).send(err)
+                });
+            }
+            else{
+                res.status(400).send('File not supported')
+            }
+        })
+        .catch((err)=>{
+            res.status(500).send(err)
+        });
+    },
+
+    editprofile(req,res,next){
+        editSkillAndRole(req.body.profile)
+        .then((profile)=>{
+            updateProfile(profile, req.params.id, '')
+            .then((blob)=>{
+                searchProfile({id:req.params.id})
+                .then((profile)=>{
+                    if(profile.length!=0){
+                        res.send(profile);
+                    }
+                    else{
+                        res.status(404).send(`No record is found for id:${req.query.id}`)
+                    }
+                })
+                .catch((err)=>{
+                    res.status(500).send(err)
+                });
+            })
+            .catch((err)=>{
+                res.status(500).send(err)
+            });
+        })
+        .catch((err)=>{
+            res.status(500).send(err)
+        });
+    }
+}

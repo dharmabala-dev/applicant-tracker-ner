@@ -40,7 +40,7 @@ async function blobDownload(blobName){
 async function blobUpload(file, blobName){
     const blockBlobClient = containerClient.getBlockBlobClient(blobName);
     const uploadBlobResponse = await blockBlobClient.uploadData(file.buffer);
-    return file.originalname+" uploaded sucessfully";
+    return file.originalname;
 }
 
 async function blobDelete(blobName){
@@ -69,10 +69,10 @@ module.exports = {
                         if(!blobName.includes("already been uploaded")){
                             blobUpload(req.file, blobName)
                             .then((result)=>{
-                                res.send(result);
+                                res.send(result+" uploaded sucessfully");
                             })
                             .catch((err)=>{
-                                res.send(err)
+                                res.status(500).send(err)
                             });
                         }
                         else{
@@ -80,19 +80,19 @@ module.exports = {
                         }
                     })
                     .catch((err)=>{
-                        res.send(err)
+                        res.status(500).send(err)
                     });
                 })
                 .catch((err)=>{
-                    res.send(err)
+                    res.status(500).send(err)
                 });
             }
             else{
-                res.send('File not supported')
+                res.status(400).send('File not supported')
             }
         })
         .catch((err)=>{
-            res.send(err)
+            res.status(500).send(err)
         });
     },
 
@@ -119,7 +119,7 @@ module.exports = {
                                     }
                                 })
                                 .catch((err)=>{
-                                    res.send(err)
+                                    res.status(500).send(err)
                                 });
                             }
                             else{
@@ -132,11 +132,11 @@ module.exports = {
                             console.log(count + "||" + file.originalname);
                         })
                         .catch((err)=>{
-                            res.send(err)
+                            res.status(500).send(err)
                         });
                     })
                     .catch((err)=>{
-                        res.send(err)
+                        res.status(500).send(err)
                     });
                 }
                 else{
@@ -149,32 +149,58 @@ module.exports = {
                 }
             })
             .catch((err)=>{
-                res.send(err)
+                res.status(500).send(err)
             });
         }
     },
 
     get_blob(req, res, next) {
-        blobDownload(req.query.blobName)
-        .then((blobBuffer)=>{
-            res.set('Content-Type', 'application/pdf');
-            res.set('Content-Disposition', `inline; filename=${req.query.blobName}`);
-            res.send(blobBuffer);
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            res.status(500).send('Internal Server Error During Downloading Blob');});
-    },
-
-    get_all_blobs(req, res, next){
-        fetchBlobNames()
-        .then((blobNames)=>{res.send(blobNames);})
+        if(req.query.blobname){
+            blobDownload(req.query.blobname)
+            .then((blobBuffer)=>{
+                res.set('Content-Type', 'application/pdf');
+                res.set('Content-Disposition', `inline; filename=${req.query.blobname}`);
+                res.send(blobBuffer);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                res.status(404).send('Blob not found!!!');
+            });
+        }
+        else{
+            fetchBlobNames()
+            .then((blobNames)=>{
+                res.send(blobNames);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                res.status(500).send(error);
+            });
+        }
     },
 
     delete(req, res, next) {
-        blobDelete(req.body.blobName)
+        blobDelete(req.body.blobname)
         .then(()=>{
-            res.send(req.body.blobName+' deleted successfully');
+            res.send(req.body.blobname+' deleted successfully');
         })
+        .catch(error => {
+            console.error('Error:', error);
+            res.status(404).send(`Blobname:"${req.body.blobname}" not found.`);});
+    },
+
+    update(req, res, next) {
+        if(req.file){
+            blobUpload(req.file, req.query.blobname)
+            .then((result)=>{
+                res.send(result+" updated sucessfully");
+            })
+            .catch((err)=>{
+                res.status(500).send(err)
+            });
+        }
+        else{
+            res.status(400).send("Bad Request")
+        }
     }
 }

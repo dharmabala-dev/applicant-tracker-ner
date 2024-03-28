@@ -8,4 +8,6 @@ search.get('/', (req, res) => {
 
 search.get('/analyze', handler.analyze)
 
+search.get('/profile', handler.profile)
+
 module.exports = search;

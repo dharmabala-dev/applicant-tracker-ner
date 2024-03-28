@@ -12,12 +12,12 @@ file.get('/', (req, res) => {
 
 file.get('/fetch', handler.get_blob);
 
-file.get('/fetchall', handler.get_all_blobs);
-
 file.post('/upload', upload.single('file'), handler.upload);
 
 file.post('/bulkupload', upload.array('file'), handler.bulk_upload);
 
 file.delete('/delete', handler.delete);
+
+file.put('/update', upload.single('file'), handler.update)
 
 module.exports = file;

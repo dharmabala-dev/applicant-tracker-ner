@@ -4,6 +4,9 @@ const pool = require('../config/database');
 
 api.use('/file', require('./file'));
 api.use('/search', require('./search'));
+api.use('/filter', require('./filter'));
+api.use('/user', require('./user'));
+api.use('/profile', require('./profile'));
 
 api.get('/', (req, res) => {
     //just to check db connectivity
