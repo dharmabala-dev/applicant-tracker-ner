@@ -1,6 +1,7 @@
 import React from 'react';
 import Grid from '@mui/material/Grid';
 import Button from '@mui/material/Button';
+import Box from '@mui/material/Box';
 import {
     useMsal,
 } from "@azure/msal-react";
@@ -8,6 +9,8 @@ import Typography from '@mui/material/Typography';
 import MicrosoftLogo from '../../assets/icons/microsoftLogo.svg';
 import { loginRequest } from '../../authConfig';
 import { useNavigate } from 'react-router';
+import Icon from "../../components/iconButton";
+import AppLogo from '../../assets/icons/brandLogoWhite.svg'
 
 function Login() {
     const { instance } = useMsal();
@@ -38,10 +41,31 @@ function Login() {
     return (
         <React.Fragment>
             <Grid container>
-                <Grid item xs={6} sx={{ background: '#8c1cea', height: '100vh' }}>
-
-                </Grid>
-                <Grid item xs={6} sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                <Grid item xs={12} sx={{
+                    background: '#8c1cea',
+                    flexDirection: 'column', height: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center'
+                }}>
+                    <Box
+                        sx={{
+                            fontSize: "30px",
+                            display: "flex",
+                            justifyContent: "center",
+                            cursor: "pointer",
+                        }}
+                    >
+                        <Icon
+                            padding="1px 0px 0px 0px"
+                            className="iconProp"
+                            src={AppLogo}
+                            display='flex'
+                            status="active"
+                            alt="App Logo"
+                            type="pointer"
+                        />
+                    </Box>
+                    <Typography fontSize={18} color='#FFF' textAlign='center'>
+                        Streamline Talent Discovery, Elevate Your Recruitment!
+                    </Typography>
                     <Button
                         variant="outlined"
                         onClick={handleSignIn}
@@ -51,14 +75,17 @@ function Login() {
                             width: '270px',
                             height: '37px',
                             textTransform: 'none',
+                            position: 'relative',
+                            top: '40px',
                             fontSize: '15px',
                             // border: '1.3px solid #777',
                             borderRadius: '3px',
                             // color: '#000',
+                            background: '#edf7fc',
                             fontFamily: 'DM Sans',
                             ":hover": {
                                 // border: '1.3px solid #84cdee',
-                                background: '#edf7fc'
+                                background: '#D0DFFF'
                             }
                         }}>
                         <img
