@@ -1,6 +1,7 @@
 import React from 'react';
 import { Grid, Typography, Box } from '@mui/material';
 import DetachedSidebar from '../../components/sideBar';
+import { capitalizeName } from '../../utils';
 
 function Template({ title, screen }) {
   return (
@@ -25,7 +26,7 @@ function Template({ title, screen }) {
             }}
             id="titleText"
           >
-            {title}
+            {capitalizeName(title)}
           </Typography>
         </Box>
         <Box sx={{ height: "calc(100% - 80px)", transition: 'padding-left 0.3s ease-in-out' }}>
