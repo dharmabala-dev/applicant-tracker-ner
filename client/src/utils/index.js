@@ -15,3 +15,12 @@ export const stringReducer = (string, count) => {
 
     return truncatedText; // Output: "This is a long text..."
 };
+
+
+export const capitalizeName = name => {
+    const words = name?.split(' ');
+    for (let i = 0; i < words?.length; i++) {
+        words[i] = words[i].charAt(0).toUpperCase() + words[i].slice(1);
+    }
+    return words?.join(' ');
+};
