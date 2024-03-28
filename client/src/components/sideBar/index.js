@@ -53,7 +53,7 @@ const DetachedSidebar = () => {
       sx={{
         background: "#8c1cea",
         boxShadow: "1px 1px 5px 1px rgba(0,0,0,0.2)",
-        margin: "5vh 10px 5vh 20px",
+        // margin: "30px 20px",
         borderRadius: "8px",
         zIndex: 111,
       }}

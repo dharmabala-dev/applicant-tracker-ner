@@ -4,11 +4,11 @@ import DetachedSidebar from '../../components/sideBar';
 
 function Template({ title, screen }) {
   return (
-    <Box>
+    <Box sx={{ display: 'flex', alignItems: 'center', paddingLeft: '20px' }}>
       <DetachedSidebar />
       <Grid
         container
-        pl={18}
+        pl={14}
         pr={4.875}
         pt={title ? 6.8 : 5.5}
         pb="2rem"

@@ -1,17 +1,17 @@
 .sidebar {
-  width: 70px;
-  height: 90vh;
+  width: 60px;
+  height: 93vh;
   display: flex;
   flex-direction: column;
   position: fixed;
   align-items: center;
   padding: 10px;
-  margin:4vh 0 0 20px
+  /* margin:4vh 0 0 20px */
 }
 
 .iconActive {
-  width: 30px;
-  height: 30px;
+  width: 35px;
+  height: 35px;
   display: flex;
   flex-direction: row;
   align-items: flex-start;
@@ -37,8 +37,8 @@
   border: 1px solid transparent;
   background-color: #6c0abf;
   border-radius: 6px;
-  width: 30px;
-  height: 30px;
+  width: 35px;
+  height: 35px;
   display: flex;
   flex-direction: row;
   align-items: flex-start;
