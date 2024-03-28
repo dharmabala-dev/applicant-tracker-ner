@@ -8,7 +8,8 @@ import { useNavigate } from "react-router-dom";
 import CustomModal from "./CustomModal";
 import { RecentlyViewed } from "./Cards";
 import UserCard from "./UserCard";
-
+import Icon from "../components/iconButton";
+import AppLogo from '../assets/icons/brandLogo.svg'
 const resumes = [
   {
     name: ["Manish"],
@@ -162,7 +163,14 @@ function Search() {
                   cursor: "pointer",
                 }}
               >
-                Nina
+                <Icon
+                  padding="1px 0px 0px 0px"
+                  className="iconProp"
+                  src={AppLogo}
+                  status="active"
+                  alt="App Logo"
+                  type="pointer"
+                />
               </Box>
 
             </>
@@ -189,7 +197,14 @@ function Search() {
                     cursor: "default",
                   }}
                 >
-                  Nina
+                  <Icon
+                    padding="1px 0px 0px 0px"
+                    className="iconProp"
+                    src={AppLogo}
+                    status="active"
+                    alt="App Logo"
+                    type="pointer"
+                  />
                 </Box>
               </>
             )}
