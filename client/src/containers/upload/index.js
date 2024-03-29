@@ -10,6 +10,7 @@ import Icon from '../../components/iconButton';
 import PDFIcon from '../../assets/icons/pdf.svg';
 import { stringReducer } from '../../utils';
 import Full from '../../assets/full.gif';
+import { uploadSingleFile, uploadBatchFiles } from '../../services/apis';
 
 function UploadPage() {
 
@@ -34,6 +35,16 @@ function UploadPage() {
         const updatedFiles = [...files];
         updatedFiles?.splice(index, 1);
         setFiles(updatedFiles);
+    };
+
+    const handleUpload = () => {
+        console.log("Files: ", files[0]);
+        console.log("Files Bulk: ", files);
+        if (files?.length === 1) {
+            uploadSingleFile(files[0]);
+        } else {
+            uploadBatchFiles(files);
+        }
     };
 
     const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
@@ -132,6 +143,7 @@ function UploadPage() {
                                         }
                                         {files?.length > 0 &&
                                             <Button height='50px'
+                                                onClick={handleUpload}
                                                 sx={{
                                                     backgroundColor: '#8c1cea',
                                                     marginTop: '10px',
