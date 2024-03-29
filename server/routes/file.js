@@ -18,6 +18,8 @@ file.post('/bulkupload', upload.array('file'), handler.bulk_upload);
 
 file.delete('/delete', handler.delete);
 
-file.put('/update', upload.single('file'), handler.update)
+file.put('/update', upload.single('file'), handler.update);
+
+file.get('/extract', upload.single('file'), handler.extract)
 
 module.exports = file;

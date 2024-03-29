@@ -1,27 +1,5 @@
-const {deleteProfile, searchProfile, updateProfile, recognizeEntities} = require('./common');
-const pdf = require('pdf-parse');
-const {containerClient, blobUrl} = require('../config/azure');
+const {deleteProfile, searchProfile, updateProfile, recognizeEntities, extractTextFromFile, blobDelete, blobUpload} = require('./common');
 const pool = require('../config/database');
-
-async function blobDelete(blobName){
-    const blobClient = containerClient.getBlobClient(blobName);
-    await blobClient.delete({deleteSnapshots: 'include'});
-}
-
-async function extractTextFromPDF(fileBuffer) {
-    try {
-      const data = await pdf(fileBuffer);
-      return data.text.replace(/\s+/g, ' ');
-    } catch (error) {
-      throw error;
-    }
-}
-
-async function blobUpload(file, blobName){
-    const blockBlobClient = containerClient.getBlockBlobClient(blobName);
-    const uploadBlobResponse = await blockBlobClient.uploadData(file.buffer);
-    return file.originalname;
-}
 
 function filterSkill(skill){
     return new Promise((resolve, reject) => {
@@ -215,7 +193,7 @@ module.exports = {
     },
 
     deleteprofile(req, res, next) {
-        deleteProfile(req.body.id)
+        deleteProfile(req.params.id)
         .then((blobname)=>{
             if(blobname){
                 blobDelete(blobname)
@@ -228,16 +206,16 @@ module.exports = {
                 });
             }
             else{
-                res.status(404).send(`ProfileID:${req.body.id} not found!!!`);
+                res.status(404).send(`ProfileID:${req.params.id} not found!!!`);
             }
         })
         .catch(error => {
-            res.status(404).send(`ProfileID:${req.body.id} not found!!!`);
+            res.status(404).send(`ProfileID:${req.params.id} not found!!!`);
         });
     },
 
     updateprofile(req, res, next){
-        extractTextFromPDF(req.file.buffer)
+        extractTextFromFile(req.file.buffer,req.file.mimetype)
         .then((extractedText)=>{
             if(extractedText.trim()!=''){
                 recognizeEntities(extractedText)
@@ -248,7 +226,19 @@ module.exports = {
                         .then(()=>{
                             blobUpload(req.file, blob.newname)
                             .then((result)=>{
-                                res.send(result+" updated sucessfully");
+                                searchProfile({id:req.params.id})
+                                .then((profile)=>{
+                                    if(profile.length!=0){
+                                        res.send(profile);
+                                    }
+                                    else{
+                                        res.status(404).send(`No record is found for id:${req.params.id}`)
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                    res.status(400).send(error);
+                                });
                             })
                             .catch((err)=>{
                                 res.status(500).send(err)

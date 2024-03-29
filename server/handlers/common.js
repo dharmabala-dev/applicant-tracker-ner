@@ -1,4 +1,6 @@
-const {textAnalyticsClient} = require('../config/azure');
+const {textAnalyticsClient, containerClient} = require('../config/azure');
+const WordExtractor = require("word-extractor");
+const pdf = require('pdf-parse');
 const pool = require('../config/database');
 
 function buildQuery(profile){
@@ -45,6 +47,17 @@ function buildQuery(profile){
                         rolequery.push(`'${value.toLowerCase()}' = ANY (SELECT LOWER(value) FROM UNNEST("${index}") AS value)`)
                     }
                     break;
+                case 'Experience':
+                    if(profile[index].includes("+")){
+                        query+= (`(CAST(SUBSTRING("${index}" FROM '^[0-9]+') AS INTEGER) > CAST(SUBSTRING('${profile[index]}' FROM '^[0-9]+') AS INTEGER) OR "${index}" = '${profile[index]}') AND `);
+                    }
+                    else if(profile[index].includes("-")){
+                        query+= (`CAST(SUBSTRING("${index}" FROM '^[0-9]+') AS INTEGER) <= CAST(SUBSTRING('${profile[index]}' FROM '^[0-9]+') AS INTEGER) AND `);
+                    }
+                    else{
+                        query+= (`"${index}" = '${profile[index]}' AND `);
+                    }
+                    break;
                 default:
                     query+= (`LOWER("${index}") = '${profile[index].toLowerCase()}' AND `);
                     break;
@@ -82,23 +95,26 @@ function filterExperience(profile){
     profile.City = profile.City.join('|');
     for(const experience of profile.Experience){
         if(experience.subCategory=='DateRange'){
-            console.log(experience.text.split(/\D+/));
             if(experience.text.split(/\D+/)!=null){
                 dateRanges.push(...experience.text.split(/\D+/));
             }
         }
         if(experience.subCategory=='Duration'){
-            if(experience.text.match(/\+|\d+/g)!=null){
-                durations.push(...experience.text.match(/\+|\d+/g));
+            if(experience.text.match(/\-|\+|\d+/g)!=null){
+                durations.push(...experience.text.match(/\-|\+|\d+/g));
             }
         }
         count--;
     }
     if(durations.length!=0 && count==0){
-        const maxIndex = durations.indexOf(`${Math.max(...durations.filter((item) => item!="+"))}`);
+        const maxIndex = durations.indexOf(`${Math.max(...durations.filter((item) => item!="+"&&item!="-"))}`);
         if(durations[maxIndex+1]=='+' && Number(durations[maxIndex])){
             console.log(durations[maxIndex]);
             profile.Experience = durations[maxIndex]+"+"
+        }
+        else if(durations[maxIndex+1]=='-' && Number(durations[maxIndex])){
+            console.log(durations[maxIndex]);
+            profile.Experience = durations[maxIndex]+"-"
         }
         else if(Number(durations[maxIndex])){
             console.log(durations[maxIndex]);
@@ -294,7 +310,33 @@ function splitParagraph(text, maxLength) {
     return elements;
 }
 
-module.exports = { 
+module.exports = {
+async blobDelete(blobName){
+    const blobClient = containerClient.getBlobClient(blobName);
+    await blobClient.delete({deleteSnapshots: 'include'});
+},
+
+async blobUpload(file, blobName){
+    const blockBlobClient = containerClient.getBlockBlobClient(blobName);
+    const uploadBlobResponse = await blockBlobClient.uploadData(file.buffer);
+    return file.originalname;
+},
+
+async extractTextFromFile(fileBuffer,mimetype) {
+    if(mimetype==='application/pdf'){
+        const data = await pdf(fileBuffer);
+        return data.text.replace(/\s+/g, ' ');
+    }
+    else if(mimetype==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'||mimetype==='application/msword'){
+        const extractor = new WordExtractor();
+        const extracted = extractor.extract(fileBuffer);
+        return extracted.then(data =>  data.getBody().replace(/\s+/g, ' '));
+    }
+    else{
+        return;
+    }
+},
+
 async recognizeEntities(text) {
     const textElements = splitParagraph(text,5120);
     const result = await textAnalyticsClient.recognizeEntities(textElements);
@@ -331,7 +373,7 @@ async insertProfile(profile, filename){
                                             count--;
                                             console.log(count);
                                             if(count==0){
-                                                resolve(filename.slice(0,-4)+"_"+profile_id+".pdf");
+                                                resolve(filename.slice(0,filename.lastIndexOf("."))+"_"+profile_id+filename.slice(filename.lastIndexOf(".")));
                                             }
                                         }
                                     })
@@ -346,7 +388,7 @@ async insertProfile(profile, filename){
                                             count--;
                                             console.log(count);
                                             if(count==0){
-                                                resolve(filename.slice(0,-4)+"_"+profile_id+".pdf");
+                                                resolve(filename.slice(0,filename.lastIndexOf("."))+"_"+profile_id+filename.slice(filename.lastIndexOf(".")));
                                             }
                                         }
                                     })
@@ -424,7 +466,7 @@ async deleteProfile(id){
             }
             else {
                 if (result.rows.length !== 0){
-                    const blobName = result.rows[0]["FileName"].slice(0,-4)+"_"+id+".pdf";
+                    const blobName = result.rows[0]["FileName"].slice(0,result.rows[0]["FileName"].lastIndexOf("."))+"_"+id+result.rows[0]["FileName"].slice(result.rows[0]["FileName"].lastIndexOf("."));
                     pool.query('DELETE FROM "ProfileSkill" WHERE "profile_id" = $1',[id],(err, result) => {
                         if (err) {
                         console.error('Error executing query', err);
@@ -477,7 +519,7 @@ async updateProfile(profile, id, filename){
             else{
                 if(result.rows.length !== 0){
                     const existingFileName = result.rows[0]["FileName"];
-                    const oldBlobName = existingFileName.slice(0,-4)+"_"+id+".pdf";
+                    const oldBlobName = existingFileName.slice(0,existingFileName.lastIndexOf("."))+"_"+id+existingFileName.slice(existingFileName.lastIndexOf("."));
                     console.log(filename!=''? filename:existingFileName);
                     pool.query('DELETE FROM "ProfileSkill" WHERE "profile_id" = $1',[id],(err, result) => {
                         if (err) {
@@ -508,7 +550,7 @@ async updateProfile(profile, id, filename){
                                                         count--;
                                                         console.log(count);
                                                         if(count==0){
-                                                            resolve({newname: filename.slice(0,-4)+"_"+id+".pdf", oldname: oldBlobName});
+                                                            resolve({newname: filename.slice(0,filename.lastIndexOf("."))+"_"+id+filename.slice(filename.lastIndexOf(".")), oldname: oldBlobName});
                                                         }
                                                     }
                                                 })
@@ -523,7 +565,7 @@ async updateProfile(profile, id, filename){
                                                         count--;
                                                         console.log(count);
                                                         if(count==0){
-                                                            resolve({newname: filename.slice(0,-4)+"_"+id+".pdf", oldname: oldBlobName});
+                                                            resolve({newname: filename.slice(0,filename.lastIndexOf("."))+"_"+id+filename.slice(filename.lastIndexOf(".")), oldname: oldBlobName});
                                                         }
                                                     }
                                                 })

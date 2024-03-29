@@ -12,7 +12,7 @@ profile.get('/', (req, res) => {
 
 profile.get('/get', handler.getprofile)
 
-profile.delete('/delete', handler.deleteprofile)
+profile.delete('/delete/:id', handler.deleteprofile)
 
 profile.put('/update/:id', upload.single('file'), handler.updateprofile)
 
