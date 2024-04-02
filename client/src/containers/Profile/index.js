@@ -70,6 +70,15 @@ function ProfileDetails() {
         setisaddskills(false);
     }
 
+    const handleOtherSkillClick = () => {
+        if (isotherskill) {
+            setisotherskill(false)
+        }
+        else {
+            setisotherskill(true)
+        }
+    }
+
 
     const handleRoleDelete = (chipToDelete) => () => {
         setrole((chips) => chips.filter((chip) => chip !== chipToDelete));
@@ -99,6 +108,15 @@ function ProfileDetails() {
 
     const handlerolecancle = () => {
         setisaddroles(false);
+    }
+
+    const handleOtherRoleClick = () => {
+        if (isotherroles) {
+            setisotherroles(false)
+        }
+        else {
+            setisotherroles(true)
+        }
     }
 
     const handleProfileChange = (fieldName) => (event) => {
@@ -235,9 +253,9 @@ function ProfileDetails() {
                                     backgroundColor: '#DDD',
                                 }
                             }}
-                                onClick={() => { setisotherskill(true) }}
+                                onClick={handleOtherSkillClick}
                             >
-                                Other skills
+                                {isotherskill ? 'Skills' : 'Other skills'}
                             </Button>
                             {
                                 isedit &&
@@ -270,7 +288,7 @@ function ProfileDetails() {
                                 flexWrap: 'wrap',
                                 listStyle: 'none',
                                 p: 0.5,
-                                m: 0,
+                                m: 0
                             }}
                             component="ul"
                         >
@@ -311,9 +329,9 @@ function ProfileDetails() {
                                     backgroundColor: '#DDD',
                                 }
                             }}
-                                onClick={() => { setisotherroles(true) }}
+                                onClick={handleOtherRoleClick}
                             >
-                                Other roles
+                                {isotherroles ? 'Roles' : 'Other Roles'}
                             </Button>
                             {
                                 isedit &&
