@@ -11,6 +11,7 @@ import AddIcon from '@mui/icons-material/Add';
 import DoneIcon from '@mui/icons-material/Done';
 import CloseIcon from '@mui/icons-material/Close';
 import Typography from '@mui/material/Typography';
+import { AvatarName } from '../../utils';
 
 const ListItem = styled('li')(({ theme }) => ({
     margin: theme.spacing(0.5),
@@ -136,7 +137,7 @@ function ProfileDetails() {
                         alt={profile.ProfileName}
                         sx={{ width: 65, height: 65, bgcolor: '#8c1cea', color: 'white', marginTop: '15px' }}
                     >
-                        <h3>{profile.ProfileName[0] + profile.ProfileName[1]}</h3>
+                        <Typography variant='h5'>{AvatarName(profile?.ProfileName)}</Typography>
                     </Avatar>
                     {
                         isedit ? (
@@ -187,29 +188,29 @@ function ProfileDetails() {
                             <Box sx={{ display: "flex" }}>
                                 <Box sx={{ marginLeft: 5 }}>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '20px', fontWeight: 700 }}>
+                                        sx={{ width: '100%', fontSize: '24px' }}>
                                         {profile.ProfileName}
                                     </Typography>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '15px', fontWeight: 50 }}>
-                                        <b>📧Email :</b> {profile.Email}
+                                        sx={{ width: '100%', fontSize: '17px', fontWeight: 50 }}>
+                                        <b>📧 Email :</b> {profile.Email}
                                     </Typography>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '15px', fontWeight: 50 }}>
-                                        <b>🏚️Address :</b> {profile.Address},{profile.City}
+                                        sx={{ width: '100%', fontSize: '17px', fontWeight: 50 }}>
+                                        <b>🏚️ Address :</b> {profile.Address},{profile.City}
                                     </Typography>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '15px', fontWeight: 50 }}>
-                                        <b>📞Contact :</b> {profile.PhoneNumber}
+                                        sx={{ width: '100%', fontSize: '17px', fontWeight: 50 }}>
+                                        <b>📞 Contact :</b> {profile.PhoneNumber}
                                     </Typography>
                                 </Box>
                                 <Box sx={{ marginLeft: '50px' }}>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '25px', fontWeight: 700 }}>
+                                        sx={{ width: '100%', fontSize: '20px' }}>
                                         Opinion from HR {profile.HrReject ? '👎' : '👍'}
                                     </Typography>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '40px', fontWeight: 50 }}>
+                                        sx={{ width: '100%', fontSize: '20px', fontWeight: 50 }}>
                                         Experience <span style={{ color: "#8c1cea" }}>{profile.Experience}</span> years
                                     </Typography>
                                 </Box>
@@ -237,12 +238,11 @@ function ProfileDetails() {
                 </Box>
                 <Box>
                     <Box>
-                        <Box sx={{ display: "flex" }}>
-                            <h4>Skills🎯</h4>
+                        <Box sx={{ display: "flex", alignItems: 'center', marginTop: '30px', padding: '5px' }}>
+                            <Typography variant='h5'>Skills🎯</Typography>
                             <Button sx={{
                                 backgroundColor: '#EEE',
-                                marginTop: '17px',
-                                marginLeft: '20px',
+                                marginLeft: '15px',
                                 width: '100px',
                                 height: '30px',
                                 border: '1px solid #DDD',
@@ -313,12 +313,11 @@ function ProfileDetails() {
                                 );
                             })}
                         </Box>
-                        <Box sx={{ display: "flex" }}>
-                            <h4>Roles🥇</h4>
+                        <Box sx={{ display: "flex", alignItems: 'center', marginTop: '20px', padding: '5px' }}>
+                            <Typography variant='h5'>Roles🥇</Typography>
                             <Button sx={{
                                 backgroundColor: '#EEE',
-                                marginTop: '17px',
-                                marginLeft: '20px',
+                                marginLeft: '15px',
                                 width: '100px',
                                 height: '30px',
                                 border: '1px solid #DDD',
@@ -391,8 +390,8 @@ function ProfileDetails() {
                         </Box>
                     </Box>
                 </Box>
-                <Box>
-                    <h4>Add Note📋</h4>
+                <Box sx={{ alignItems: 'center', marginTop: '20px', padding: '5px' }}>
+                    <Typography variant='h5'>Notes📋</Typography>
                     <Box sx={{ display: "flex" }}>
                         <TextField
                             id="filled-multiline-static"
@@ -400,24 +399,18 @@ function ProfileDetails() {
                             multiline
                             rows={7}
                             variant="filled"
+                            borderRadius='20px'
+                            InputProps={{ disableUnderline: true }}
                             sx={{
                                 marginTop: '10px',
                                 width: '800px',
                                 fontSize: '15px',
                                 color: 'grey',
-                                '& label.MuiInputLabel-root': {
-                                    color: 'grey',
-                                },
-                                '& .MuiFilledInput-root': {
-                                    '&:before': {
-                                        borderBottom: 'none',
-                                    },
-                                    '&:after': {
-                                        borderBottom: 'none',
-                                    },
-                                },
+                                border: '1px solid grey',
+                                borderRadius: '20px'
                             }}
                         />
+
                         <Box sx={{ marginTop: 1 }} >
                             <Button height='70px'
                                 sx={{

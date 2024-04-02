@@ -24,3 +24,8 @@ export const capitalizeName = name => {
     }
     return words?.join(' ');
 };
+
+export const AvatarName = name => {
+    return (name?.match(/\b\w/g) || []).join('').toUpperCase().substring(0, 2);
+};
+
