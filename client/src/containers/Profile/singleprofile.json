@@ -1,0 +1,118 @@
+{
+  "id": 46,
+  "ProfileName": "AvinashHari",
+  "Experience": "3+",
+  "Address": "India 600117",
+  "City": "Chennai",
+  "Email": "avinash96hari@gmail.com",
+  "PhoneNumber": "+91 8056270558",
+  "OtherRoles": ["Client", "Practitioner2025"],
+  "OtherSkills": [
+    "MuleSoft",
+    "integration",
+    "web development",
+    "SDLC",
+    "Technologies",
+    "Laravel",
+    "Angular 9",
+    "Anypoint Studio7",
+    "Bitbucket",
+    "JIRA",
+    "Jenkins",
+    "JFrog",
+    "SoapUI",
+    "Postman",
+    "Eclipse",
+    "VS Code",
+    "PuTTY",
+    "Winscp",
+    "Technical Analysis",
+    "Technical Support",
+    "API design",
+    "Technical",
+    "Technology",
+    "MuleSoft Developer",
+    "Capgemini",
+    "development",
+    "support",
+    "REST Api",
+    "RESTful API Modeling Language",
+    "Traits",
+    "Libraries",
+    "Mule 4",
+    "RESTful services",
+    "Reprocessing",
+    "mule connectors",
+    "components",
+    "VM",
+    "batching",
+    "Try",
+    "Dateweave",
+    "XML",
+    "JSON",
+    "applications",
+    "debugging",
+    "technical",
+    "documentation",
+    "Anypoint Exchange",
+    "API's",
+    "BitBucket",
+    "Encryption",
+    "Decryption",
+    "mule 4",
+    "e-commerce",
+    "Object-Oriented Programming",
+    "designs",
+    "analyze"
+  ],
+  "FileName": "Avinash_Hari_Resume.pdf",
+  "HrReject": 0,
+  "skills": [
+    {
+      "skill_id": 1,
+      "name": "HTML"
+    },
+    {
+      "skill_id": 2,
+      "name": "CSS"
+    },
+    {
+      "skill_id": 3,
+      "name": "JavaScript"
+    },
+    {
+      "skill_id": 4,
+      "name": "PHP"
+    },
+    {
+      "skill_id": 10,
+      "name": "Java"
+    },
+    {
+      "skill_id": 53,
+      "name": "Angular"
+    },
+    {
+      "skill_id": 54,
+      "name": "MySQL"
+    },
+    {
+      "skill_id": 22,
+      "name": "Amazon|AWS"
+    },
+    {
+      "skill_id": 57,
+      "name": "UI/UX"
+    },
+    {
+      "skill_id": 51,
+      "name": "GitHub|Git"
+    }
+  ],
+  "roles": [
+    "Software Engineer",
+    "Developer",
+    "Mulesoft Developer",
+    "Junior Software Engineer"
+  ]
+}

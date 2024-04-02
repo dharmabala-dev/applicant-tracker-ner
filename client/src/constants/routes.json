@@ -1,9 +1,10 @@
 {
-    "LOGIN":"/",
-    "HOME":"/Home",
-    "ABOUT":"/About",
-    "CONTACT":"/Contact",
-    "SEARCHRESULT":"/Result",
-    "RESULTS":"/Results",
-    "UPLOAD":"/Upload"
+  "LOGIN": "/",
+  "HOME": "/Home",
+  "ABOUT": "/About",
+  "CONTACT": "/Contact",
+  "SEARCHRESULT": "/Result",
+  "RESULTS": "/Results",
+  "UPLOAD": "/Upload",
+  "PROFILEDETAILS": "/ProfileDetails"
 }
