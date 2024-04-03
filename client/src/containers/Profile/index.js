@@ -188,36 +188,36 @@ function ProfileDetails() {
                             <Box sx={{ display: "flex" }}>
                                 <Box sx={{ marginLeft: 5 }}>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '24px' }}>
+                                        sx={{ width: '100%', fontSize: '20px', fontWeight: 700 }}>
                                         {profile.ProfileName}
                                     </Typography>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '17px', fontWeight: 50 }}>
-                                        <b>📧 Email :</b> {profile.Email}
+                                        sx={{ width: '100%', fontSize: '15px', fontWeight: 50 }}>
+                                        <b>📧Email :</b> {profile.Email}
                                     </Typography>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '17px', fontWeight: 50 }}>
-                                        <b>🏚️ Address :</b> {profile.Address},{profile.City}
+                                        sx={{ width: '100%', fontSize: '15px', fontWeight: 50 }}>
+                                        <b>🏚️Address :</b> {profile.Address},{profile.City}
                                     </Typography>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '17px', fontWeight: 50 }}>
-                                        <b>📞 Contact :</b> {profile.PhoneNumber}
+                                        sx={{ width: '100%', fontSize: '15px', fontWeight: 50 }}>
+                                        <b>📞Contact :</b> {profile.PhoneNumber}
                                     </Typography>
                                 </Box>
                                 <Box sx={{ marginLeft: '50px' }}>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '20px' }}>
+                                        sx={{ width: '100%', fontSize: '25px', fontWeight: 700 }}>
                                         Opinion from HR {profile.HrReject ? '👎' : '👍'}
                                     </Typography>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '20px', fontWeight: 50 }}>
+                                        sx={{ width: '100%', fontSize: '40px', fontWeight: 50 }}>
                                         Experience <span style={{ color: "#8c1cea" }}>{profile.Experience}</span> years
                                     </Typography>
                                 </Box>
                                 <Button
                                     sx={{
                                         backgroundColor: '#EEE',
-                                        marginLeft: '75px',
+                                        marginLeft: '400px',
                                         width: '200px',
                                         height: '40px',
                                         border: '1px solid #DDD',
@@ -236,9 +236,9 @@ function ProfileDetails() {
                         )
                     }
                 </Box>
-                <Box>
-                    <Box>
-                        <Box sx={{ display: "flex", alignItems: 'center', marginTop: '30px', padding: '5px' }}>
+                <Box sx={{ display: "flex", minHeight: '100px' }}>
+                    <Box sx={{ minWidth: '800px', maxWidth: '800px', marginTop: '10px' }}>
+                        <Box sx={{ display: "flex", marginTop: '10px' }}>
                             <Typography variant='h5'>Skills🎯</Typography>
                             <Button sx={{
                                 backgroundColor: '#EEE',
@@ -313,7 +313,7 @@ function ProfileDetails() {
                                 );
                             })}
                         </Box>
-                        <Box sx={{ display: "flex", alignItems: 'center', marginTop: '20px', padding: '5px' }}>
+                        <Box sx={{ display: "flex", marginTop: '10px' }}>
                             <Typography variant='h5'>Roles🥇</Typography>
                             <Button sx={{
                                 backgroundColor: '#EEE',
@@ -389,61 +389,58 @@ function ProfileDetails() {
                             })}
                         </Box>
                     </Box>
-                </Box>
-                <Box sx={{ alignItems: 'center', marginTop: '20px', padding: '5px' }}>
-                    <Typography variant='h5'>Notes📋</Typography>
-                    <Box sx={{ display: "flex" }}>
-                        <TextField
-                            id="filled-multiline-static"
-                            placeholder="Write a note..."
-                            multiline
-                            rows={7}
-                            variant="filled"
-                            borderRadius='20px'
-                            InputProps={{ disableUnderline: true }}
-                            sx={{
-                                marginTop: '10px',
-                                width: '800px',
-                                fontSize: '15px',
-                                color: 'grey',
-                                border: '1px solid grey',
-                                borderRadius: '20px'
-                            }}
-                        />
-
-                        <Box sx={{ marginTop: 1 }} >
-                            <Button height='70px'
+                    <Box sx={{ minWidth: '500px', maxWidth: '500px', marginTop: '10px' }}>
+                        <Box>
+                            <Typography variant='h5'>Notes📋</Typography>
+                            <TextField
+                                id="filled-multiline-static"
+                                placeholder="Write a note..."
+                                multiline
+                                rows={14}
+                                variant="filled"
+                                borderRadius='20px'
+                                InputProps={{ disableUnderline: true }}
                                 sx={{
-                                    backgroundColor: '#8c1cea',
-                                    marginTop: '160px',
-                                    marginLeft: '90px',
+                                    marginTop: '10px',
+                                    marginleft: '5px',
+                                    width: '600px',
+                                    fontSize: '15px',
+                                    color: 'grey',
+                                    border: '1px solid grey',
+                                    borderRadius: '20px'
+                                }}
+                            />
+                            <Box sx={{ display: 'flex', marginTop: '10px', float: 'right' }} >
+                                <Button height='70px'
+                                    sx={{
+                                        backgroundColor: '#8c1cea',
+                                        width: '200px',
+                                        marginRight: '10px',
+                                        border: '1px solid #DDD',
+                                        fontSize: '15px',
+                                        color: '#FFF',
+                                        ":hover": {
+                                            backgroundColor: '#8c1cea',
+                                        }
+                                    }}
+                                    onClick={handleSave}
+                                >
+                                    Save and Continue
+                                </Button>
+                                <Button height='70px' sx={{
+                                    backgroundColor: '#EEE',
                                     width: '200px',
                                     border: '1px solid #DDD',
                                     fontSize: '15px',
-                                    color: '#FFF',
+                                    color: '#000',
                                     ":hover": {
-                                        backgroundColor: '#8c1cea',
+                                        border: '1px solid #EEE',
+                                        backgroundColor: '#DDD',
                                     }
-                                }}
-                                onClick={handleSave}
-                            >
-                                Save and Continue
-                            </Button>
-                            <Button height='70px' sx={{
-                                backgroundColor: '#EEE',
-                                marginTop: '160px',
-                                marginLeft: '20px',
-                                width: '200px',
-                                border: '1px solid #DDD',
-                                fontSize: '15px',
-                                color: '#000',
-                                ":hover": {
-                                    border: '1px solid #EEE',
-                                    backgroundColor: '#DDD',
-                                }
-                            }}>
-                                Download Resume
-                            </Button>
+                                }}>
+                                    Download Resume
+                                </Button>
+                            </Box>
                         </Box>
                     </Box>
                 </Box>
