@@ -236,7 +236,7 @@ function ProfileDetails() {
                         )
                     }
                 </Box>
-                <Box sx={{ display: "flex", minHeight: '100px' }}>
+                <Box sx={{ display: "flex", minHeight: '100px', marginTop: '15px' }}>
                     <Box sx={{ minWidth: '800px', maxWidth: '800px', marginTop: '10px' }}>
                         <Box sx={{ display: "flex", marginTop: '10px' }}>
                             <Typography variant='h5'>Skills🎯</Typography>
@@ -260,13 +260,16 @@ function ProfileDetails() {
                             {
                                 isedit &&
                                 <IconButton
+                                    sx={{
+                                        marginLeft: '15px'
+                                    }}
                                     onClick={handleAddSkills}
                                 >
                                     <AddIcon />
                                 </IconButton>
                             }
                             {isaddskills &&
-                                <Box sx={{ marginTop: '10px' }}>
+                                <Box>
                                     <Input
                                         placeholder='Enter new skill'
                                         value={newskill}
@@ -313,7 +316,7 @@ function ProfileDetails() {
                                 );
                             })}
                         </Box>
-                        <Box sx={{ display: "flex", marginTop: '10px' }}>
+                        <Box sx={{ display: "flex", marginTop: '20px' }}>
                             <Typography variant='h5'>Roles🥇</Typography>
                             <Button sx={{
                                 backgroundColor: '#EEE',
@@ -335,13 +338,16 @@ function ProfileDetails() {
                             {
                                 isedit &&
                                 <IconButton
+                                    sx={{
+                                        marginLeft: '15px'
+                                    }}
                                     onClick={handleAddRoles}
                                 >
                                     <AddIcon />
                                 </IconButton>
                             }
                             {isaddroles &&
-                                <Box sx={{ marginTop: '10px' }}>
+                                <Box>
                                     <Input
                                         placeholder='Enter new role'
                                         value={newrole}
