@@ -80,10 +80,10 @@ function formatText(word){
 }
 
 async function editSkillAndRole(profile){
-    const skills = profile.skills.filter((skill)=>{if(skill.skill_id){return skill}});
+    const skills = profile.skills.filter((skill)=>{if(Number(skill.skill_id)){return skill}});
     const newskills = profile.skills.filter((skill)=>{if(!skill.skill_id){return skill}})
     const roles = [];
-    profile.roles = profile.roles.map(role => formatText(role));
+    profile.roles = profile.roles.filter(value=>value).map(role => formatText(role));
     let counter = profile.roles.length + newskills.length;
     for(const newskill of newskills){
         let parts = newskill.name.split(/\s|\.|\-|(?<=[a-z][a-z])(?=[A-Z](?=\s|[A-Z]))/)
@@ -180,8 +180,18 @@ module.exports = {
                 res.status(400).send(error);
             });
         }
+        else if(req.query.page_no&&req.query.count){
+            searchProfile('',{page_no: req.query.page_no-1, count: req.query.count})
+            .then((profile)=>{
+                res.send(profile);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                res.status(500).send(error);
+            });
+        }
         else{
-            searchProfile({id:''})
+            searchProfile()
             .then((profile)=>{
                 res.send(profile);
             })
@@ -217,7 +227,7 @@ module.exports = {
     updateprofile(req, res, next){
         extractTextFromFile(req.file.buffer,req.file.mimetype)
         .then((extractedText)=>{
-            if(extractedText.trim()!=''){
+            if(extractedText&&extractedText.trim()!=''){
                 recognizeEntities(extractedText)
                 .then((profile)=>{
                     updateProfile(profile, req.params.id, req.file.originalname)
@@ -268,7 +278,7 @@ module.exports = {
     editprofile(req,res,next){
         editSkillAndRole(req.body.profile)
         .then((profile)=>{
-            updateProfile(profile, req.params.id, '')
+            updateProfile(profile, req.params.id)
             .then((blob)=>{
                 searchProfile({id:req.params.id})
                 .then((profile)=>{

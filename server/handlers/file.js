@@ -37,7 +37,7 @@ module.exports = {
     upload(req, res, next) {
         extractTextFromFile(req.file.buffer,req.file.mimetype)
         .then((extractedText)=>{
-            if(extractedText.trim()!=''){
+            if(extractedText&&extractedText.trim()!=''){
                 recognizeEntities(extractedText)
                 .then((profile)=>{
                     insertProfile(profile, req.file.originalname)
@@ -80,7 +80,7 @@ module.exports = {
         for(const file of req.files){
             extractTextFromFile(file.buffer,file.mimetype)
             .then((extractedText)=>{
-                if(extractedText.trim()!=''){
+                if(extractedText&&extractedText.trim()!=''){
                     recognizeEntities(extractedText)
                     .then((profile)=>{
                         insertProfile(profile, file.originalname)

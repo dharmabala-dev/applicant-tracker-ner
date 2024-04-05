@@ -3,7 +3,7 @@ const WordExtractor = require("word-extractor");
 const pdf = require('pdf-parse');
 const pool = require('../config/database');
 
-function buildQuery(profile){
+function buildQuery(profile, pagination){
     let query="";
     if(profile.skills&&profile.skills.length!=0){
         query+=`JOIN "ProfileSkill" ps ON pd.id = ps.profile_id \n`;
@@ -19,22 +19,23 @@ function buildQuery(profile){
         if(profile[index]!=''){
             switch (index){
                 case 'id':
-                    query+= (`pd."${index}" IN (${profile[index]}) AND `);
+                    let ids = profile.id.split(',').map(id=>{if(Number(id)){return id}}).filter(value=>value).join(",")
+                    query+= (`pd."${index}" IN (${ids}) AND `);
                     break;
                 case 'skills':
-                    let skills = profile.skills.map(skill=>skill.skill_id).filter(value=>value).join(',');
+                    let skills = profile.skills.map(skill=>{if(Number(skill.skill_id)){return skill.skill_id}}).filter(value=>value).join(',');
                     if(skills!=""){
                         skillquery.push(`"skill_id" IN (${skills})`);
                     }
                     break;
                 case 'roles':
-                    let role_ids = profile.roles.map(role=>role.role_id).filter(value=>value).join(',');
-                    let role_names = profile.roles.map(role=>role.role_name).filter(value=>value).join("','");
+                    let role_ids = profile.roles.map((role)=>{if(!role.role_name&&Number(role.role_id)){return role.role_id}}).filter(value=>value).join(',');
+                    let role_names = profile.roles.map(role=>{if(role.role_name){return role.role_name.toLowerCase()}}).filter(value=>value).join("','");
                     if(role_ids!=""){
                         rolequery.push(`"role_id" IN (${role_ids})`);
                     }
                     if(role_names!=""){
-                        rolequery.push(`"role_name" IN ('${role_names}')`);
+                        rolequery.push(`LOWER("role_name") IN ('${role_names}')`);
                     }
                     break;
                 case 'OtherSkills':
@@ -58,6 +59,13 @@ function buildQuery(profile){
                         query+= (`"${index}" = '${profile[index]}' AND `);
                     }
                     break;
+                case 'City':
+                    query+= `(LOWER("${index}") = '${profile[index].toLowerCase()}' OR LOWER("${index}") LIKE '%|${profile[index].toLowerCase()}|%' OR LOWER("${index}") LIKE '${profile[index].toLowerCase()}|%' OR LOWER("${index}") LIKE '%|${profile[index].toLowerCase()}') AND `;
+                    break;
+                case 'Note':
+                    const note = profile[index].toLowerCase().replace(/\s+/g,' ').trim();
+                    query+= (`LOWER("${index}") LIKE '%${note}%' AND `);
+                    break;
                 default:
                     query+= (`LOWER("${index}") = '${profile[index].toLowerCase()}' AND `);
                     break;
@@ -73,7 +81,12 @@ function buildQuery(profile){
             query+= "("+rolequery.join(" OR ")+") AND ";
         }
     }
-    return query+"1=1";
+    if(pagination){
+        return query+`1=1 ORDER BY pd."id" OFFSET '${pagination.page_no*pagination.count}' ROWS FETCH NEXT '${pagination.count}' ROWS ONLY`
+    }
+    else{
+        return query+`1=1 ORDER BY pd."id"`;
+    }
 }
 
 function formatText(word){
@@ -348,16 +361,18 @@ async insertProfile(profile, filename){
     return new Promise((resolve, reject) => {
         pool.query('SELECT * FROM "ProfileDetail" WHERE "FileName" = $1 AND "ProfileName" = $2',[filename, profile.ProfileName],(err, result)=>{
             if (err) {
-                console.error('Error executing query', err);
-                reject(err);
+                console.error('Error executing query',err);
+                reject('Error executing query');
+                return;
             } else {
                 if (result.rows.length !== 0) {
                     resolve(result.rows[0].FileName+" already been uploaded.");
                 } else {
                     pool.query('INSERT INTO "ProfileDetail"("ProfileName", "Experience", "Address", "City", "Email", "PhoneNumber", "OtherRoles", "OtherSkills", "FileName") VALUES($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING "id"', [profile.ProfileName, profile.Experience, profile.Address, profile.City, profile.Email, profile.PhoneNumber, profile.OtherRoles, profile.OtherSkills, filename], (err, result) => {
                         if (err) {
-                            console.error('Error executing query', err);
-                            reject(err);
+                            console.error('Error executing query',err);
+                            reject('Error executing query');
+                            return;
                         } else {
                             if (result.rows.length !== 0) {
                                 const profile_id = result.rows[0].id;
@@ -366,8 +381,9 @@ async insertProfile(profile, filename){
                                 for(const skill of profile.skills){
                                     pool.query('INSERT INTO "ProfileSkill"("profile_id", "skill_id") VALUES($1, $2)',[profile_id, skill.skill_id],(err,result)=>{
                                         if (err) {
-                                            console.error('Error executing query', err);
-                                            reject(err);
+                                            console.error('Error executing query',err);
+                                            reject('Error executing query');
+                                            return;
                                         }
                                         else{
                                             count--;
@@ -381,8 +397,9 @@ async insertProfile(profile, filename){
                                 for(const role of profile.roles){
                                     pool.query('INSERT INTO "ProfileRole"("profile_id", "role_id", "role_name") VALUES($1, $2, $3)',[profile_id, role.role_id, role.role_name],(err,result)=>{
                                         if (err) {
-                                            console.error('Error executing query', err);
-                                            reject(err);
+                                            console.error('Error executing query',err);
+                                            reject('Error executing query');
+                                            return;
                                         }
                                         else{
                                             count--;
@@ -405,24 +422,26 @@ async insertProfile(profile, filename){
     });
 },
 
-async searchProfile(profile){
+async searchProfile(profile='', pagination=false){
     return new Promise((resolve, reject) => {
-        pool.query('SELECT DISTINCT pd.* FROM "ProfileDetail" pd '+buildQuery(profile),(err, result) => {
+        pool.query('SELECT DISTINCT pd.* FROM "ProfileDetail" pd '+buildQuery(profile, pagination),(err, result) => {
             if (err) {
-            console.log('SELECT DISTINCT pd.* FROM "ProfileDetail" pd '+buildQuery(profile));
-            console.error('Error executing query', err);
-            return;
+                console.log('SELECT DISTINCT pd.* FROM "ProfileDetail" pd '+buildQuery(profile, pagination));
+                console.error('Error executing query',err);
+                reject('Error executing query');
+                return;
             }
             else {
-                console.log('QUERY:\nSELECT DISTINCT pd.* FROM "ProfileDetail" pd \n'+buildQuery(profile));
+                console.log('QUERY:\nSELECT DISTINCT pd.* FROM "ProfileDetail" pd \n'+buildQuery(profile, pagination));
                 if (result.rows.length !== 0){
                     let count = 2*result.rows.length;
                     let output = result.rows;
                     for(const profile of output){
                         pool.query('SELECT ps.skill_id,s.name FROM "ProfileSkill" ps JOIN "Skill" s ON s.id = ps.skill_id WHERE "profile_id" = $1',[profile.id],(err, result) => {
                             if (err) {
-                            console.error('Error executing query',err);
-                            return;
+                                console.error('Error executing query',err);
+                                reject('Error executing query');
+                                return;
                             }
                             else{
                                 profile['skills'] =  [...result.rows];
@@ -435,8 +454,9 @@ async searchProfile(profile){
                         });
                         pool.query('SELECT role_name FROM "ProfileRole" WHERE "profile_id" = $1',[profile.id],(err, result) => {
                             if (err) {
-                            console.error('Error executing query', err);
-                            return;
+                                console.error('Error executing query',err);
+                                reject('Error executing query');
+                                return;
                             }
                             else{
                                 profile['roles'] =  result.rows.map(role=>role.role_name);
@@ -461,34 +481,39 @@ async deleteProfile(id){
     return new Promise((resolve, reject) => {
         pool.query('SELECT * FROM "ProfileDetail" WHERE "id" = $1',[id],(err, result) => {
             if (err) {
-            console.error('Error executing query', err);
-            return;
+                console.error('Error executing query',err);
+                reject('Error executing query');
+                return;
             }
             else {
                 if (result.rows.length !== 0){
                     const blobName = result.rows[0]["FileName"].slice(0,result.rows[0]["FileName"].lastIndexOf("."))+"_"+id+result.rows[0]["FileName"].slice(result.rows[0]["FileName"].lastIndexOf("."));
                     pool.query('DELETE FROM "ProfileSkill" WHERE "profile_id" = $1',[id],(err, result) => {
                         if (err) {
-                        console.error('Error executing query', err);
-                        return;
+                            console.error('Error executing query',err);
+                            reject('Error executing query');
+                            return;
                         }
                         else {
                             pool.query('DELETE FROM "ProfileRole" WHERE "profile_id" = $1',[id],(err, result) => {
                                 if (err) {
-                                console.error('Error executing query', err);
-                                return;
+                                    console.error('Error executing query',err);
+                                    reject('Error executing query');
+                                    return;
                                 }
                                 else {
                                     pool.query('DELETE FROM "ViewHistory" WHERE "profile_id" = $1;',[id],(err, result) => {
                                         if (err) {
-                                        console.error('Error executing query', err);
-                                        return;
+                                            console.error('Error executing query',err);
+                                            reject('Error executing query');
+                                            return;
                                         }
                                         else {
                                             pool.query('DELETE FROM "ProfileDetail" WHERE "id" = $1;',[id],(err, result) => {
                                                 if (err) {
-                                                console.error('Error executing query', err);
-                                                return;
+                                                    console.error('Error executing query',err);
+                                                    reject('Error executing query');
+                                                    return;
                                                 }
                                                 else {
                                                     resolve(blobName);
@@ -502,19 +527,20 @@ async deleteProfile(id){
                     })
                 }
                 else{
-                    reject('No such record found!!!');
+                    reject(`ProfileID:${id} doesnt exist`);
                 }
             }
         })
     })
 },
 
-async updateProfile(profile, id, filename){
+async updateProfile(profile, id, filename=''){
     return new Promise((resolve, reject) => {
         pool.query('SELECT * FROM "ProfileDetail" WHERE "id" = $1',[id],(err, result) => {
             if (err) {
-            console.error('Error executing query', err);
-            return;
+                console.error('Error executing query',err);
+                reject('Error executing query');
+                return;
             }
             else{
                 if(result.rows.length !== 0){
@@ -523,28 +549,33 @@ async updateProfile(profile, id, filename){
                     console.log(filename!=''? filename:existingFileName);
                     pool.query('DELETE FROM "ProfileSkill" WHERE "profile_id" = $1',[id],(err, result) => {
                         if (err) {
-                        console.error('Error executing query', err);
-                        return;
+                            console.error('Error executing query',err);
+                            reject('Error executing query');
+                            return;
                         }
                         else {
                             pool.query('DELETE FROM "ProfileRole" WHERE "profile_id" = $1',[id],(err, result) => {
                                 if (err) {
-                                console.error('Error executing query', err);
-                                return;
+                                    console.error('Error executing query',err);
+                                    reject('Error executing query');
+                                    return;
                                 }
                                 else {
-                                    pool.query('UPDATE "ProfileDetail" SET "ProfileName" = $1, "Experience" = $2, "Address" = $3, "City" = $4, "Email" = $5, "PhoneNumber" = $6, "OtherRoles" = $7, "OtherSkills" = $8, "FileName" = $9, "HrReject" = $10 WHERE "id" = $11', [profile.ProfileName, profile.Experience, profile.Address, profile.City, profile.Email, profile.PhoneNumber, profile.OtherRoles, profile.OtherSkills, filename!=''? filename:existingFileName, profile.HrReject ? profile.HrReject : 0, id], (err, result) => {
+                                    pool.query('UPDATE "ProfileDetail" SET "ProfileName" = $1, "Experience" = $2, "Address" = $3, "City" = $4, "Email" = $5, "PhoneNumber" = $6, "OtherRoles" = $7, "OtherSkills" = $8, "Note" = $9, "FileName" = $10, "HrReject" = $11 WHERE "id" = $12', [profile.ProfileName, profile.Experience, profile.Address, profile.City, profile.Email, profile.PhoneNumber, profile.OtherRoles, profile.OtherSkills, profile.Note, filename!=''? filename:existingFileName, profile.HrReject ? profile.HrReject : 0, id], (err, result) => {
                                         if (err) {
-                                            console.error('Error executing query', err);
-                                            reject(err);
-                                        } else {
+                                            console.error('Error executing query',err);
+                                            reject('Error executing query');
+                                            return;
+                                        } 
+                                        else {
                                             let count = profile.skills.length+profile.roles.length;
                                             console.log(count);
                                             for(const skill of profile.skills){
                                                 pool.query('INSERT INTO "ProfileSkill"("profile_id", "skill_id") VALUES($1, $2)',[id, skill.skill_id],(err,result)=>{
                                                     if (err) {
-                                                        console.error('Error executing query', err);
-                                                        reject(err);
+                                                        console.error('Error executing query',err);
+                                                        reject('Error executing query');
+                                                        return;
                                                     }
                                                     else{
                                                         count--;
@@ -558,8 +589,9 @@ async updateProfile(profile, id, filename){
                                             for(const role of profile.roles){
                                                 pool.query('INSERT INTO "ProfileRole"("profile_id", "role_id", "role_name") VALUES($1, $2, $3)',[id, role.role_id, role.role_name],(err,result)=>{
                                                     if (err) {
-                                                        console.error('Error executing query', err);
-                                                        reject(err);
+                                                        console.error('Error executing query',err);
+                                                        reject('Error executing query');
+                                                        return;
                                                     }
                                                     else{
                                                         count--;
@@ -578,7 +610,7 @@ async updateProfile(profile, id, filename){
                     })
                 }
                 else{
-                    reject('No such record found!!!');
+                    reject(`ProfileID:${id} doesnt exist`);
                 }
             }
         })
