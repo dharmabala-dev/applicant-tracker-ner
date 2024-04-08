@@ -24,13 +24,11 @@ function ProfileDetails() {
     const [newskill, setnewskill] = useState();
     const [isaddskills, setisaddskills] = useState(false);
     const [isotherskill, setisotherskill] = useState(false);
-
     const [roles, setrole] = useState(profile.roles);
     const [otherroles, setotherroles] = useState(profile.OtherRoles);
     const [newrole, setnewrole] = useState();
     const [isaddroles, setisaddroles] = useState(false);
     const [isotherroles, setisotherroles] = useState(false);
-
     const [isedit, setisedit] = useState(false);
 
     const handleEditClick = () => {
@@ -132,7 +130,7 @@ function ProfileDetails() {
     return (
         <>
             <Box>
-                <Box sx={{ display: "flex", minHeight: '100px' }}>
+                <Box sx={{ display: "flex", minHeight: '100px', maxHeight: '100px' }}>
                     <Avatar
                         alt={profile.ProfileName}
                         sx={{ width: 65, height: 65, bgcolor: '#8c1cea', color: 'white', marginTop: '15px' }}
@@ -143,27 +141,27 @@ function ProfileDetails() {
                         isedit ? (
                             <Box sx={{ display: 'flex', flexDirection: 'row', gap: '10px', marginLeft: 5, marginTop: '25px' }}>
                                 <div>
-                                    <b>🙎‍♂️Profile Name :</b>
+                                    🙎‍♂️Name :
                                     <Input value={profile.ProfileName} onChange={handleProfileChange('ProfileName')} />
                                 </div>
                                 <div>
-                                    <b>📧Email :</b>
+                                    📧Email :
                                     <Input value={profile.Email} onChange={handleProfileChange('Email')} />
                                 </div>
                                 <div>
-                                    <b>🏚️Address :</b>
+                                    🏚️Address :
                                     <Input value={profile.Address} onChange={handleProfileChange('Address')} />
                                 </div>
                                 <div>
-                                    <b>🌃City :</b>
+                                    🌃City :
                                     <Input value={profile.City} onChange={handleProfileChange('City')} />
                                 </div>
                                 <div>
-                                    <b>📞Contact :</b>
+                                    📞Contact :
                                     <Input value={profile.PhoneNumber} onChange={handleProfileChange('PhoneNumber')} />
                                 </div>
                                 <div>
-                                    <b>🧪Experience :</b>
+                                    🧪Experience :
                                     <Input value={profile.Experience} onChange={handleProfileChange('Experience')} />
                                 </div>
                                 <div>
@@ -188,29 +186,29 @@ function ProfileDetails() {
                             <Box sx={{ display: "flex" }}>
                                 <Box sx={{ marginLeft: 5 }}>
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '20px', fontWeight: 700 }}>
+                                        sx={{ width: '100%', fontSize: '30px', fontWeight: 800 }}>
                                         {profile.ProfileName}
                                     </Typography>
                                     <Typography
                                         sx={{ width: '100%', fontSize: '15px', fontWeight: 50 }}>
-                                        <b>📧Email :</b> {profile.Email}
+                                        📧Email : {profile.Email}
                                     </Typography>
                                     <Typography
                                         sx={{ width: '100%', fontSize: '15px', fontWeight: 50 }}>
-                                        <b>🏚️Address :</b> {profile.Address},{profile.City}
+                                        🏚️Address : {profile.Address},{profile.City}
                                     </Typography>
                                     <Typography
                                         sx={{ width: '100%', fontSize: '15px', fontWeight: 50 }}>
-                                        <b>📞Contact :</b> {profile.PhoneNumber}
+                                        📞Contact : {profile.PhoneNumber}
                                     </Typography>
                                 </Box>
                                 <Box sx={{ marginLeft: '50px' }}>
-                                    <Typography
+                                    {/* <Typography
                                         sx={{ width: '100%', fontSize: '25px', fontWeight: 700 }}>
                                         Opinion from HR {profile.HrReject ? '👎' : '👍'}
-                                    </Typography>
+                                    </Typography> */}
                                     <Typography
-                                        sx={{ width: '100%', fontSize: '40px', fontWeight: 50 }}>
+                                        sx={{ width: '100%', fontSize: '25px', fontWeight: 50 }}>
                                         Experience <span style={{ color: "#8c1cea" }}>{profile.Experience}</span> years
                                     </Typography>
                                 </Box>
