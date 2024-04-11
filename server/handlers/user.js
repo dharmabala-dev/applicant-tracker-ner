@@ -113,12 +113,7 @@ module.exports = {
                             console.error('Error executing query', err);
                             res.status(500).send(err);
                         } else {
-                            if (result.rows.length !== 0) {
-                                res.send(result.rows);
-                            }
-                            else{
-                                res.status(500).send('Error executing query');
-                            }
+                            res.send(result.rows);
                         }
                     })
                 } else {
