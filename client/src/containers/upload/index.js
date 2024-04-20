@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
@@ -21,9 +21,7 @@ function UploadPage() {
             if (prevFiles.length + acceptedFiles.length < 11) {
                 return [
                     ...prevFiles,
-                    ...acceptedFiles.map(file =>
-                        Object.assign(file, { preview: URL.createObjectURL(file) })
-                    )
+                    ...acceptedFiles
                 ];
             } else {
                 return prevFiles; // Return previous files if limit is exceeded
@@ -38,12 +36,16 @@ function UploadPage() {
     };
 
     const handleUpload = () => {
-        console.log("Files: ", files[0]);
-        console.log("Files Bulk: ", files);
         if (files?.length === 1) {
-            uploadSingleFile(files[0]);
+            var formData = new FormData();
+            formData.append('file', files[0]);
+            uploadSingleFile(formData);
         } else {
-            uploadBatchFiles(files);
+            var formData = new FormData();
+            for (var x = 0; x < files.length; x++) {
+                formData.append("file", files[x]);
+            }
+            uploadBatchFiles(formData);
         }
     };
 

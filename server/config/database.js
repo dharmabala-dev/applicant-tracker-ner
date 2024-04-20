@@ -6,7 +6,7 @@ const pool = new Pool({
     host: 'localhost',      // replace with your PostgreSQL host
     database: 'PsiddhiNina', // replace with your PostgreSQL database name
     password: 'Psiddhi@123', // replace with your PostgreSQL password
-    port: 5433,             // replace with your PostgreSQL port
+    port: 5432,             // replace with your PostgreSQL port
 });
 
 module.exports = pool;

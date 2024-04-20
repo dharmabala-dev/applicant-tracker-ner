@@ -1,20 +1,21 @@
 import api from './Client';
-
+import axios from 'axios';
+const API_URL = process.env.REACT_APP_ENDPOINT_URL;
 
 //File Handling
 
 // Profile Upload
 export const uploadSingleFile = (file) => {
-    return api
-        .post(`file/upload`, file)
+    return axios
+        .post(`${API_URL}file/upload`, file)
         .then(payload => {
             return payload;
         });
 };
 
 export const uploadBatchFiles = (files) => {
-    return api
-        .post(`file/bulkupload`, files)
+    return axios
+        .post(`${API_URL}file/bulkupload`, files)
         .then(payload => {
             return payload;
         });
