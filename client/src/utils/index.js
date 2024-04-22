@@ -16,6 +16,17 @@ export const stringReducer = (string, count) => {
     return truncatedText; // Output: "This is a long text..."
 };
 
+export const stringReducerEnd = (string, count) => {
+    const maxLength = count || 14;
+
+    let truncatedText = Capitalize(string)?.slice(0, maxLength);
+
+    if (truncatedText?.length < string?.length) {
+        truncatedText += `...${string.slice(-5)}`;
+    }
+
+    return truncatedText; // Output: "This is a long text..."
+};
 
 export const capitalizeName = name => {
     const words = name?.split(' ');

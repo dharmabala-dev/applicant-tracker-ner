@@ -8,14 +8,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import Icon from '../../components/iconButton';
 import PDFIcon from '../../assets/icons/pdf.svg';
-import { stringReducer } from '../../utils';
+import { stringReducer, stringReducerEnd } from '../../utils';
 import Full from '../../assets/full.gif';
 import { uploadSingleFile, uploadBatchFiles } from '../../services/apis';
+import CustomSnackbar from '../../components/snackbar';
+import OverflowTooltip from '../../components/OverflowTooltop';
 
 function UploadPage() {
 
     const [files, setFiles] = useState([]);
-
+    const [snackbarOpen, setSnackbarOpen] = useState(false);
+    const [snackbarMessage, setSnackbarMessage] = useState('');
     const onDrop = useCallback((acceptedFiles) => {
         setFiles(prevFiles => {
             if (prevFiles.length + acceptedFiles.length < 11) {
@@ -29,6 +32,10 @@ function UploadPage() {
         });
     }, []);
 
+    const snackbarClose = () => {
+        setSnackbarOpen(false);
+    };
+
     const handleDelete = (index) => {
         const updatedFiles = [...files];
         updatedFiles?.splice(index, 1);
@@ -39,13 +46,38 @@ function UploadPage() {
         if (files?.length === 1) {
             var formData = new FormData();
             formData.append('file', files[0]);
-            uploadSingleFile(formData);
+            console.log("file: ", files[0])
+            uploadSingleFile(formData).then((res) => {
+                if (res?.status === 200 && res?.data?.includes('already')) {
+                    console.log("res: ", res);
+                    setSnackbarOpen(true);
+                    setSnackbarMessage(`${stringReducerEnd(files[0]?.name, 15)} already exists`);
+                    setFiles([]);
+                } else if (res?.status === 200) {
+                    console.log("res: ", res);
+                }
+            });
         } else {
             var formData = new FormData();
             for (var x = 0; x < files.length; x++) {
                 formData.append("file", files[x]);
             }
-            uploadBatchFiles(formData);
+            uploadBatchFiles(formData).then((res) => {
+                console.log("res: ", res?.data);
+                if (res?.status === 200 && res?.data?.uploadedFiles?.length > 0) {
+                    console.log("res: ", res?.data?.alreadyUploadedFiles);
+                    setSnackbarOpen(true);
+                    setSnackbarMessage(`Files successfully uploaded`);
+                } else if (res?.status === 200 && res?.data?.alreadyUploadedFiles.length > 0) {
+                    console.log("res: ", res?.data?.alreadyUploadedFiles);
+                    setSnackbarOpen(true);
+                    setSnackbarMessage(`Files already exist`);
+                } else {
+                    setSnackbarOpen(true);
+                    setSnackbarMessage(`File upload failed (Uploaded files must be either in .pdf or .docx format)`);
+                }
+                setFiles([]);
+            });
         }
     };
 
@@ -62,6 +94,12 @@ function UploadPage() {
 
     return (
         <React.Fragment>
+            <CustomSnackbar
+                message={snackbarMessage}
+                open={snackbarOpen}
+                onClose={snackbarClose}
+                clickHandler={snackbarClose}
+            />
             <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', height: '90%' }} >
                 <Typography sx={{ fontSize: '35px', fontWeight: 700 }}> Upload your resume </Typography>
                 <Typography sx={{ fontSize: '16px', marginBottom: '20px', width: '700px', textAlign: 'center', }}> We currently only support resumes in PDF format 😄. Also ensure the file size is less than 5MB.  (Max 10 files) </Typography>
@@ -183,8 +221,9 @@ function UploadPage() {
                         </Tooltip>
                         <Icon src={PDFIcon} display='flex' type='static' />
                         <Tooltip title={file?.name}>
+                            {/* <OverflowTooltip title={file?.name} length={22} /> */}
                             <Typography fontSize={12} textAlign='center'>
-                                {stringReducer(file?.name, 10)}
+                                {stringReducerEnd(file?.name, 10)}
                             </Typography>
                         </Tooltip>
                     </Box>
