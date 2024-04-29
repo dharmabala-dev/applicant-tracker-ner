@@ -165,6 +165,8 @@ async function editSkillAndRole(profile){
 
 async function profilemetrics(limit) {
     const metrics = {
+        total_profiles:'',
+        avg_experience:'',
         top_experiences: [],
         top_cities: [],
         top_skills: [],
@@ -197,7 +199,21 @@ async function profilemetrics(limit) {
                         reject(err);
                         }
                         metrics.top_roles = result.rows;
-                        resolve(metrics);
+                        pool.query(`SELECT COUNT(*) FROM "ProfileDetail"`,(err, result) => {
+                            if (err) {
+                            console.error('Error executing query', err);
+                            reject(err);
+                            }
+                            metrics.total_profiles = result.rows[0].count;
+                            pool.query(`SELECT ROUND(AVG(CAST(SUBSTRING("Experience" FROM '^[0-9]+') AS INTEGER)),1) Average FROM public."ProfileDetail" WHERE "Experience" <> ''`,(err, result) => {
+                                if (err) {
+                                console.error('Error executing query', err);
+                                reject(err);
+                                }
+                                metrics.avg_experience = result.rows[0].average;
+                                resolve(metrics);
+                            })
+                        })
                     })
                 })
             })
