@@ -163,6 +163,64 @@ async function editSkillAndRole(profile){
     return profile;
 }
 
+async function profilemetrics(limit) {
+    const metrics = {
+        total_profiles:'',
+        avg_experience:'',
+        top_experiences: [],
+        top_cities: [],
+        top_skills: [],
+        top_roles: []
+    }
+    const limitquery = Number(limit) ? `LIMIT ${limit}` : 'LIMIT all';
+    return new Promise((resolve, reject) => {
+        pool.query(`SELECT "Experience", COUNT(*) FROM public."ProfileDetail" WHERE "Experience" <> '' GROUP BY "Experience" ORDER BY Count DESC, "Experience" DESC ` + limitquery,(err, result) => {
+            if (err) {
+            console.error('Error executing query', err);
+            reject(err);
+            return;
+            }
+            metrics.top_experiences = result.rows;
+            pool.query(`SELECT "City", COUNT(*) FROM public."ProfileDetail" WHERE "City" <> '' GROUP BY "City" ORDER BY Count DESC ` + limitquery,(err, result) => {
+                if (err) {
+                console.error('Error executing query', err);
+                reject(err);
+                }
+                metrics.top_cities = result.rows;
+                pool.query(`SELECT "name" Skill, COUNT(*) FROM public."Skill" JOIN "ProfileSkill" on "skill_id" = "id" GROUP BY "name" ORDER BY Count DESC ` + limitquery,(err, result) => {
+                    if (err) {
+                    console.error('Error executing query', err);
+                    reject(err);
+                    }
+                    metrics.top_skills = result.rows;
+                    pool.query(`SELECT "role_name" Role, COUNT(*) FROM public."ProfileRole" WHERE "role_name" <> '' GROUP BY "role_name" ORDER BY Count DESC ` + limitquery,(err, result) => {
+                        if (err) {
+                        console.error('Error executing query', err);
+                        reject(err);
+                        }
+                        metrics.top_roles = result.rows;
+                        pool.query(`SELECT COUNT(*) FROM "ProfileDetail"`,(err, result) => {
+                            if (err) {
+                            console.error('Error executing query', err);
+                            reject(err);
+                            }
+                            metrics.total_profiles = result.rows[0].count;
+                            pool.query(`SELECT ROUND(AVG(CAST(SUBSTRING("Experience" FROM '^[0-9]+') AS INTEGER)),1) Average FROM public."ProfileDetail" WHERE "Experience" <> ''`,(err, result) => {
+                                if (err) {
+                                console.error('Error executing query', err);
+                                reject(err);
+                                }
+                                metrics.avg_experience = result.rows[0].average;
+                                resolve(metrics);
+                            })
+                        })
+                    })
+                })
+            })
+        })
+    })
+}
+
 module.exports = {
     getprofile(req, res, next) {
         if(req.query.id){
@@ -300,5 +358,20 @@ module.exports = {
         .catch((err)=>{
             res.status(500).send(err)
         });
+    },
+
+    getmetrics(req,res,next){
+        if(!req.query.limit || Number(req.query.limit)){
+            profilemetrics(req.query.limit)
+            .then((metrics)=>{
+                res.send(metrics);
+            })
+            .catch((err)=>{
+                res.status(500).send(err)
+            });
+        } 
+        else{
+            res.sendStatus(400);
+        }
     }
 }

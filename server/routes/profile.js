@@ -18,4 +18,6 @@ profile.put('/update/:id', upload.single('file'), handler.updateprofile)
 
 profile.put('/edit/:id', handler.editprofile)
 
+profile.get('/metrics', handler.getmetrics)
+
 module.exports = profile;

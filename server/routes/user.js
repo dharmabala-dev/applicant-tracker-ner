@@ -8,8 +8,8 @@ user.get('/', (req, res) => {
 
 user.post('/login', handler.login)
 
-user.post('/view', handler.view)
+user.post('/view/:profile_id', handler.view)
 
-user.get('/viewhistory/:id', handler.viewhistory)
+user.get('/viewhistory', handler.viewhistory)
 
 module.exports = user;
