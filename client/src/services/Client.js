@@ -9,6 +9,7 @@ const Client = axios.create({
 });
 
 Client.interceptors.request.use(config => {
+    config.headers.Authorization = `Bearer ${localStorage.getItem('TOKEN')}`;
     return config;
 });
 
