@@ -11,6 +11,7 @@ import { loginRequest } from '../../authConfig';
 import { useNavigate } from 'react-router';
 import Icon from "../../components/iconButton";
 import AppLogo from '../../assets/icons/brandLogoWhite.svg'
+import { login } from '../../services/apis';
 
 function Login() {
     const { instance } = useMsal();
@@ -21,8 +22,16 @@ function Login() {
         activeAccount = instance.getActiveAccount();
     }
 
-    const addUser = () => {
-
+    const addUser = (username, email) => {
+        const bodyParameters = {
+            username: username,
+            email: email
+        };
+        login(bodyParameters).then((res) => {
+            if (res) {
+                localStorage.setItem('TOKEN', res?.data);
+            }
+        });
     };
 
     const handleSignIn = () => {
@@ -32,8 +41,10 @@ function Login() {
                 redirectUri: "/Home",
             })
             .then((res) => {
-                console.log("Res:", res);
-                navigate("/Home");
+                if (res) {
+                    addUser(res?.account?.name, res?.account?.username);
+                    navigate("/Home");
+                }
             })
             .catch((error) => console.log(error));
     };
