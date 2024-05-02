@@ -1,6 +1,7 @@
 import api from './Client';
 import axios from 'axios';
 const API_URL = process.env.REACT_APP_ENDPOINT_URL;
+const API_TOKEN = process.env.REACT_APP_API_TOKEN;
 
 //File Handling
 
@@ -75,6 +76,20 @@ export const saveRecentSearch = (bodyParameters) => {
             return payload;
         });
 };
+
+export const login = (body) => {
+    return axios
+        .post(`${API_URL}user/login`, body, {
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: "Bearer " + API_TOKEN,
+            },
+        })
+        .then(payload => {
+            return payload;
+        });
+};
+
 
 export const viewRecentSearches = (userId) => {
     return api
