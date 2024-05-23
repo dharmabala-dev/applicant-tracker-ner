@@ -46,6 +46,6 @@ app.get('/', (req,res)=>{
 });
 app.use('/api', require('./routes/api'));
 
-app.listen(3000, ()=>{
+app.listen(process.env.PORT || 3000, ()=>{
     console.log('Sever is running on port 3000. Upload the files in localhost:3000 to see the result');
 })
