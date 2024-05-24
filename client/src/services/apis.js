@@ -45,7 +45,7 @@ export const fetchAllResumes = (fileName) => {
 
 export const extractEntities = (query) => {
     return api
-        .get(`search/analyze`, query)
+        .post(`search/analyze`, query)
         .then(payload => {
             return payload;
         });
@@ -53,7 +53,7 @@ export const extractEntities = (query) => {
 
 export const searchProfile = (bodyParameters) => {
     return api
-        .get(`search/profile`, bodyParameters)
+        .post(`search/profile`, bodyParameters)
         .then(payload => {
             return payload;
         });
@@ -127,3 +127,20 @@ export const skillList = () => {
             return payload;
         });
 };
+
+export const profileDetailsById=(id)=>{
+    return api
+    .get(`profile/get?id=${id}`)
+    .then(payload => {
+        return payload;
+    });
+}
+
+
+export const editProfileById=(id,body)=>{
+    return api
+    .put(`profile/edit/${id}`,body)
+    .then(payload => {
+        return payload;
+    });
+}

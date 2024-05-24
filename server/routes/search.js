@@ -6,8 +6,8 @@ search.get('/', (req, res) => {
     res.send('Search Service');
   });
 
-search.get('/analyze', handler.analyze)
+search.post('/analyze', handler.analyze)
 
-search.get('/profile', handler.profile)
+search.post('/profile', handler.profile)
 
 module.exports = search;
