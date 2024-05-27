@@ -26,7 +26,7 @@ export default function Filter({ input, label, menuItems }) {
         </MenuItem>
         {menuItems.map((item) => {
           return (
-            <MenuItem value={item?.name} sx={{ fontSize: "14px" }}>
+            <MenuItem value={item?.name} sx={{ fontSize: "14px" }} key={item?.name}>
               {item?.name}
             </MenuItem>
           );

@@ -73,7 +73,7 @@ function UserCard({
               <Box sx={{ fontWeight: "500", mb: "10px", display: "flex" }}>
                 <Box>Roles:</Box>
                 {roles?.map((role, index) => (
-                  <Box sx={{ whiteSpace: "nowrap", display: "flex" }}>
+                  <Box sx={{ whiteSpace: "nowrap", display: "flex" }} key={index}>
                     {role} {index !== skills.length - 1 && <Box>,</Box>}
                   </Box>
                 ))}
@@ -104,7 +104,7 @@ function UserCard({
               <Box sx={{ mb: "5px", display: "flex" }}>
                 <Box>Skills:</Box>
                 {skills?.map((skill, index) => (
-                  <Box sx={{ display: "flex", whiteSpace: "nowrap" }}>
+                  <Box sx={{ display: "flex", whiteSpace: "nowrap" }} key={index}>
                     {skill?.name}
                     {index !== skills.length - 1 && <Box>,</Box>}
                   </Box>
