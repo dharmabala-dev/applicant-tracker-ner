@@ -91,9 +91,9 @@ export const login = (body) => {
 };
 
 
-export const viewRecentSearches = (userId) => {
+export const viewRecentSearches = () => {
     return api
-        .get(`user/viewhistory/${userId}`)
+        .get(`user/viewhistory`)
         .then(payload => {
             return payload;
         });

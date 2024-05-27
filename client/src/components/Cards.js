@@ -1,6 +1,7 @@
 import * as React from "react";
-import { Box, Avatar, Typography } from "@mui/material";
+import { Box, Avatar } from "@mui/material";
 import InfoIcon from "@mui/icons-material/Info";
+import OverflowTooltip from "./tooltip";
 
 export const Cards = ({ heading, value, component, info }) => {
   return (
@@ -25,7 +26,18 @@ export const RecentlyViewed = ({ name }) => {
   const array = name.split(" ");
   const avatar = array.map((str) => str.charAt(0)).join("");
 
-  const colors = ["#ff9b9b", "#6BC7C5", "#F7Bf81", "#e3ffd7", "#ddc2ff", "#cdd3ff", "#ffdcf1", '#eed7a1', '#f7efd2', '#b9e2f5'];
+  const colors = [
+    "#ff9b9b",
+    "#6BC7C5",
+    "#F7Bf81",
+    "#e3ffd7",
+    "#ddc2ff",
+    "#cdd3ff",
+    "#ffdcf1",
+    "#eed7a1",
+    "#f7efd2",
+    "#b9e2f5",
+  ];
 
   return (
     <Box
@@ -34,6 +46,7 @@ export const RecentlyViewed = ({ name }) => {
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
+        cursor:'pointer'
       }}
     >
       <Avatar
@@ -45,7 +58,9 @@ export const RecentlyViewed = ({ name }) => {
       >
         {avatar}
       </Avatar>
-      <Box sx={{ mt: "10px" }}>{name}</Box>
+      <Box sx={{m:'10px 0 0 0'}}>
+        <OverflowTooltip title={name} length={18} fontSize="18px"/>
+      </Box>
     </Box>
   );
 };

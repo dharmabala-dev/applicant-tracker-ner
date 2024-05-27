@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import "./style.css";
 import HomeIcon from "../../assets/icons/home.svg";
 import UploadIcon from "../../assets/icons/upload.svg";
+import SearchIcon from "../../assets/icons/search.svg";
+import ManageSearchIcon from '@mui/icons-material/ManageSearch';
 import Icon from "../iconButton";
 import PowerSettingsNewIcon from "@mui/icons-material/PowerSettingsNew";
 
@@ -67,7 +69,6 @@ const DetachedSidebar = () => {
         }}
       >
         <Tooltip title="Home" placement="right">
-
           <Grid
             id="homepage"
             elevation={0}
@@ -119,10 +120,28 @@ const DetachedSidebar = () => {
               status={selected === "Upload" ? "active" : ""}
               alt="uploadIcon"
               type="pointer"
-              clickHandler={() => {
-                console.log("Hello");
-              }}
+              // clickHandler={() => {
+              //   console.log("Hello");
+              // }}
             />
+          </Grid>
+        </Tooltip>
+
+        <Tooltip title="Results" placement="right">
+          <Grid
+            id="uploadpage"
+            elevation={0}
+            className={
+              !checkSelected(routes?.SEARCHRESULT)
+                ? "iconActive"
+                : "iconSelected"
+            }
+            marginTop={2}
+            pt={0.3}
+            onClick={() => onClickHandler("Result", routes?.SEARCHRESULT)}
+            sx={{ cursor: "pointer" }}
+          >
+            <ManageSearchIcon style={{color:'#CBCBD7'}}/>
           </Grid>
         </Tooltip>
       </Box>

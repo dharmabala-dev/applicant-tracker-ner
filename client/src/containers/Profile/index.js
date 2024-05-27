@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+
+import React, { useState, useEffect } from 'react'
 import "./style.css";
-import profileresponse from "./singleprofile.json";
 import Box from '@mui/material/Box';
 import Avatar from '@mui/material/Avatar';
 import { styled } from '@mui/material/styles';
@@ -12,13 +12,32 @@ import DoneIcon from '@mui/icons-material/Done';
 import CloseIcon from '@mui/icons-material/Close';
 import Typography from '@mui/material/Typography';
 import { AvatarName } from '../../utils';
+import { profileDetailsById, fetchResume, editProfileById } from '../../services/apis';
+import { useNavigate ,useParams} from 'react-router-dom';
 
 const ListItem = styled('li')(({ theme }) => ({
     margin: theme.spacing(0.5),
 }));
 
-function ProfileDetails() {
-    const [profile, setProfile] = useState(profileresponse)
+function ProfileDetails({ PassedId }) {
+    const { id } = useParams();
+    const [profile, setProfile] = useState({
+        id: 0,
+        ProfileName: "",
+        Experience: "",
+        Address: "",
+        City: "",
+        Email: "",
+        PhoneNumber: "",
+        OtherRoles: [],
+        OtherSkills: [],
+        FileName: "",
+        HrReject: 0,
+        skills: [],
+        roles: [],
+        Note: ""
+    });
+    const [originalProfileData, setOriginalProfileData] = useState(null);
     const [skills, setSkills] = useState(profile.skills);
     const [otherskills, setotherskills] = useState(profile.OtherSkills);
     const [newskill, setnewskill] = useState();
@@ -30,6 +49,24 @@ function ProfileDetails() {
     const [isaddroles, setisaddroles] = useState(false);
     const [isotherroles, setisotherroles] = useState(false);
     const [isedit, setisedit] = useState(false);
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        PassedId = id;
+        profileDetailsById(PassedId).then((data) => {
+            console.log(data[0]);
+            const profileData = data[0];
+            setProfile(profileData);
+            setSkills(profileData.skills || []);
+            setotherskills(profileData.OtherSkills || []);
+            setrole(profileData.roles || []);
+            setotherroles(profileData.OtherRoles || []);
+            setOriginalProfileData(profileData);
+        }).catch((error) => {
+            console.log(error);
+        });
+    }, []);
+
 
     const handleEditClick = () => {
         setisedit(true);
@@ -123,14 +160,72 @@ function ProfileDetails() {
     };
 
     const handleSave = () => {
-        //api call to post the latest profile information
+        console.log("handleSave triggered");
+        const requestBody = 
+            {profile:profile}
+        ;
+        editProfileById(profile.id, requestBody).then((res) => {
+            console.log('rb',requestBody);
+            console.log("res", res);
+        }).catch((error) => {
+            console.log("err", error);
+        })
+        // fetch(`http://localhost:3000/api/profile/edit/${profile.id}`, requestBody).then((r) => {
+        //     console.log(r);
+        // }).catch((e) => {
+        //     console.log(e);
+        // })
         setisedit(false);
+        // navigate('/home');
+    };
+    const resetProfileData = () => {
+        setProfile(originalProfileData);
+        setSkills(originalProfileData.skills || []);
+        setotherskills(originalProfileData.OtherSkills || []);
+        setrole(originalProfileData.roles || []);
+        setotherroles(originalProfileData.OtherRoles || []);
+        setisedit(false); // Reset edit mode
+    };
+
+    const handleCancel = () => {
+        resetProfileData();
+    };
+
+    const handleDownload = () => {
+        const splitProfile = profile.FileName.split('.');
+        const blobName = splitProfile[0] + "_" + profile.id + ".pdf";
+        console.log(blobName);
+        if (blobName) {
+            // fetchResume(blobName)
+            //     .then((res) => {
+            //         console.log(res);
+            //     })
+            //     .catch((error) => {
+            //         console.error('Error:', error);
+            //     });
+            window.open(`http://localhost:3000/api/file/fetch?blobname=${blobName}`) // for viewing
+
+            fetch(`http://localhost:3000/api/file/fetch?blobname=${blobName}`)
+                .then(response => response.arrayBuffer())
+                .then(buffer => {
+                    const blob = new Blob([buffer], { type: 'application/pdf' });
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = blobName.slice(0, blobName.lastIndexOf("_")) + blobName.slice(blobName.lastIndexOf("."));
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                })
+                .catch(error => console.error('API Error:', error));
+        }
     }
+
+
 
     return (
         <>
             <Box>
-                <Box sx={{ display: "flex", minHeight: '100px', maxHeight: '100px' }}>
+                <Box sx={{ display: "flex", minHeight: '150px', maxHeight: '150px' }}>
                     <Avatar
                         alt={profile.ProfileName}
                         sx={{ width: 65, height: 65, bgcolor: '#8c1cea', color: 'white', marginTop: '15px' }}
@@ -176,7 +271,7 @@ function ProfileDetails() {
                                                 backgroundColor: '#8c1cea',
                                             }
                                         }}
-                                        onClick={handleSave}
+                                        onClick={handleCancel}
                                     >
                                         Cancel
                                     </Button>
@@ -293,7 +388,7 @@ function ProfileDetails() {
                             }}
                             component="ul"
                         >
-                            {skills.map((data) => {
+                            {skills?.map((data) => {
                                 return (
                                     <ListItem key={data.skill_id}>
                                         <Chip
@@ -303,7 +398,7 @@ function ProfileDetails() {
                                     </ListItem>
                                 );
                             })}
-                            {isotherskill && otherskills.map((data, index) => {
+                            {isotherskill && otherskills?.map((data, index) => {
                                 return (
                                     <ListItem key={index}>
                                         <Chip
@@ -371,7 +466,7 @@ function ProfileDetails() {
                             }}
                             component="ul"
                         >
-                            {roles.map((data, index) => {
+                            {roles?.map((data, index) => {
                                 return (
                                     <ListItem key={index}>
                                         <Chip
@@ -381,7 +476,7 @@ function ProfileDetails() {
                                     </ListItem>
                                 );
                             })}
-                            {isotherroles && otherroles.map((data, index) => {
+                            {isotherroles && otherroles?.map((data, index) => {
                                 return (
                                     <ListItem key={index}>
                                         <Chip
@@ -441,7 +536,9 @@ function ProfileDetails() {
                                         border: '1px solid #EEE',
                                         backgroundColor: '#DDD',
                                     }
-                                }}>
+                                }}
+                                    onClick={handleDownload}
+                                >
                                     Download Resume
                                 </Button>
                             </Box>

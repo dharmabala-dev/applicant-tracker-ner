@@ -9,51 +9,16 @@ import CustomModal from "../components/CustomModal";
 import { RecentlyViewed } from "../components/Cards";
 import UserCard from "../components/UserCard";
 import Icon from "../components/iconButton";
-import AppLogo from '../assets/icons/brandLogo.svg';
-
-const resumes = [
-  {
-    name: ["Manish"],
-    experience: ["1 year"],
-    skills: ["react", "c#", "angular"],
-    status: ["rejected"],
-    city: ["Hyderabad"],
-    employer: ["PSIOG"],
-  },
-  {
-    name: ["Virat"],
-    experience: ["15 years"],
-    skills: ["angular", "batting"],
-    status: ["rejected"],
-    city: ["Delhi"],
-    employer: ["Apple"],
-  },
-  {
-    name: ["Dhoni"],
-    experience: ["15 years"],
-    skills: ["react js", "c#", "wicketkeeping"],
-    status: ["accepted"],
-    city: ["Ranchi"],
-    employer: ["Google"],
-  },
-  {
-    name: ["Glenn Maxwell"],
-    experience: ["10 years"],
-    skills: ["react native", "c#", "power hitting"],
-    status: ["rejected"],
-    city: ["Canberra"],
-    employer: ["Amazon"],
-  },
-];
+import AppLogo from "../assets/icons/brandLogo.svg";
 
 function Home() {
   const [value, setValue] = useState("");
+  const [results, setResults] = useState([]);
   const [arr, setArr] = useState([]);
   const [tagsFromInput, setTagsFromInput] = useState([]);
   const [filteredResumes, setFilteredResumes] = useState([]);
   const [openAutoFill, setOpenAutoFill] = useState(false);
   const [clickedSearch, setClickedSearch] = useState(false);
-  const [searching, setSearching] = useState(false);
 
   const [open, setOpen] = useState(false);
   const [name, setName] = useState("");
@@ -67,34 +32,30 @@ function Home() {
     setOpen(false);
   };
 
-  const autofill = [
-    "react",
-    "react js",
-    "3 years",
-    "experience",
-    "rejected",
-    "yrs",
-    "accepted",
-  ];
 
-  const searchResumes = () => {
-    const query = value.toLowerCase();
 
-    const filteredResumes = resumes.filter((resume) => {
-      // Check if the name, experience, or skills include the search query
-      return (
-        resume.name.some((name) => name.toLowerCase().includes(query)) ||
-        resume.experience.some((exp) => exp.toLowerCase().includes(query)) ||
-        resume.skills.some((skill) => skill.toLowerCase().includes(query)) ||
-        resume.status.some((status) => status.toLowerCase().includes(query)) ||
-        resume.experience.some((experience) =>
-          experience.toLowerCase().includes(query)
-        )
-      );
-    });
+  useEffect(() => {
+    console.log("value", value);
+  }, [value]);
 
-    setFilteredResumes(filteredResumes);
-  };
+  // const searchResumes = () => {
+  //   const query = value.toLowerCase();
+
+  //   const filteredResumes = resumes.filter((resume) => {
+  //     // Check if the name, experience, or skills include the search query
+  //     return (
+  //       resume.name.some((name) => name.toLowerCase().includes(query)) ||
+  //       resume.experience.some((exp) => exp.toLowerCase().includes(query)) ||
+  //       resume.skills.some((skill) => skill.toLowerCase().includes(query)) ||
+  //       resume.status.some((status) => status.toLowerCase().includes(query)) ||
+  //       resume.experience.some((experience) =>
+  //         experience.toLowerCase().includes(query)
+  //       )
+  //     );
+  //   });
+
+  //   setFilteredResumes(filteredResumes);
+  // };
 
   const tags = (arr) => {
     if (arr?.includes("yrs") || arr?.includes("yr")) {
@@ -107,26 +68,26 @@ function Home() {
   const onChange = (event) => {
     setValue(event.target.value);
   };
-  useEffect(() => {
-    tags(arr);
-    searchResumes();
-  }, [value]);
+  // useEffect(() => {
+  //   tags(arr);
+  //   searchResumes();
+  // }, [value]);
 
   const clearSearch = () => {
     setValue("");
   };
 
-  useEffect(() => {
-    setArr(value.split(" ").filter((word) => word.length > 0));
-  }, [value]);
+  // useEffect(() => {
+  //   setArr(value.split(" ").filter((word) => word.length > 0));
+  // }, [value]);
 
   const openSuggestions = () => {
     setOpenAutoFill(!openAutoFill);
   };
 
-  const clickSuggestion = (value) => {
-    setValue(value);
-  };
+  // const clickSuggestion = (value) => {
+  //   setValue(value);
+  // };
 
   const recentlyViewed = [
     "Xavi Hernández",
@@ -136,6 +97,18 @@ function Home() {
   ];
 
   const navigate = useNavigate();
+
+  const search=()=>{
+    console.log("Search");
+
+      navigate(`/Result/${value}`)
+  }
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter') {
+      search();
+    }
+  };
 
   return (
     <Box sx={{ height: "calc(99vh - 150px)" }}>
@@ -173,7 +146,6 @@ function Home() {
                   type="pointer"
                 />
               </Box>
-
             </>
           )}
         </Grid>
@@ -218,16 +190,14 @@ function Home() {
             >
               <InputBase
                 placeholder="Search"
+                onKeyDown={handleKeyDown}
                 sx={{
-                  "&:hover": {
-                    backgroundColor: "#D0CDC8",
-                  },
+                  // "&:hover": {
+                  //   backgroundColor: "#D0CDC8",
+                  // },
                   color: "#CBCBD7",
                   border: "1px solid rgb(183, 179, 171)",
-                  borderTopLeftRadius: "20px",
-                  borderTopRightRadius: "20px",
-                  borderBottomLeftRadius: openAutoFill ? "0px" : "20px",
-                  borderBottomRightRadius: openAutoFill ? "0px" : "20px",
+                  borderRadius: "20px",
                   width: "100%",
                   height: "40px",
                   "&::placeholder": {
@@ -235,10 +205,13 @@ function Home() {
                   },
                 }}
                 value={value || ""}
-                onClick={openSuggestions}
+                // onClick={openSuggestions}
                 onChange={onChange}
                 startAdornment={
-                  <Box sx={{ cursor: "pointer", margin: "5px 5px 0px 10px" }}>
+                  <Box
+                    sx={{ cursor: "pointer", margin: "5px 5px 0px 10px" }}
+                    onClick={() => search()}
+                  >
                     <SearchIcon />
                   </Box>
                 }
@@ -256,7 +229,7 @@ function Home() {
                 }
               />
 
-              {openAutoFill === true && (
+              {/* {openAutoFill === true && (
                 <Box
                   sx={{
                     // height: "200px",
@@ -301,14 +274,14 @@ function Home() {
                     </Box>
                   ))}
                 </Box>
-              )}
+              )} */}
             </Box>
 
             {/* {clickedSearch && (
               <Box sx={{ mt: "20px", height: "1px", background: "grey" }} />
             )} */}
 
-            {value &&
+            {/* {value &&
               (filteredResumes.length === 0 ? (
                 <Box
                   sx={{ m: "30px 0 0 0", fontSize: "24px" }}
@@ -330,7 +303,29 @@ function Home() {
                     />
                   </Box>
                 ))
-              ))}
+              ))} */}
+
+            {results.map((profile) => (
+              <Box
+                onClick={() => handleOpen(profile.name)}
+                sx={{
+                  display: "grid",
+                  placeItems: "center",
+                  padding: "15px 0",
+                }}
+              >
+                <UserCard
+                  width="50%"
+                  name={profile?.ProfileName}
+                  location={profile?.City}
+                  roles={profile?.roles}
+                  skills={profile?.skills}
+                  experience={profile?.Experience}
+                  email={profile?.Email}
+                  phone={profile?.PhoneNumber}
+                />
+              </Box>
+            ))}
           </Box>
         </Grid>
         <CustomModal
