@@ -1,5 +1,6 @@
 import { Box, InputBase, Grid, Paper, Tooltip } from "@mui/material";
 import React, { useState, useEffect } from "react";
+import OverflowTooltip from "./tooltip";
 
 function UserCard({
   name,
@@ -22,11 +23,9 @@ function UserCard({
     return result?.join(" ")?.slice(0, 3)?.toUpperCase() || '-';
   }
   const download = () => {
-    console.log("download");
     downloadHandler();
   };
   const view = () => {
-    console.log("view");
     viewHandler();
   };
   return (
@@ -54,6 +53,9 @@ function UserCard({
                 width: "45%",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
+                display:'flex',
+                justifyContent:'flex-end',
+                flexDirection:'column'
               }}
             >
               <Box
@@ -69,7 +71,7 @@ function UserCard({
               >
                 {name}
               </Box>
-              <Box sx={{ mb: "5px" }}>{location || "-"}</Box>
+              <Box sx={{ mb: "5px" }}>{<OverflowTooltip title={location || "-"} length={40}/>}</Box>
               <Box sx={{ fontWeight: "500", mb: "10px", display: "flex" }}>
                 <Box>Roles:</Box>
                 {roles?.map((role, index) => (
@@ -88,7 +90,10 @@ function UserCard({
                   border: "1px solid black",
                   marginTop: "20px",
                   cursor: "pointer",
-                  width:'150px'
+                  width:'150px',
+                  '&:hover': {
+                    background: "#e6e6fa"
+                  }
                 }}
                 onClick={view}
               >
@@ -99,6 +104,9 @@ function UserCard({
               sx={{
                 width: "45%",
                 overflow: "hidden",
+                display:'flex',
+                justifyContent:'flex-end',
+                flexDirection:'column'
               }}
             >
               <Box sx={{ mb: "5px", display: "flex" }}>
@@ -117,11 +125,12 @@ function UserCard({
                   fontWeight: "500",
                   color: "black",
                   mb: "5px",
+                  display:'flex'
                 }}
               >
-                Email:{email || "-"}
+                Email:{<OverflowTooltip title={email || "-"} length={40}/>}
               </Box>
-              <Box sx={{ mb: "5px" }}>Phone:{phone || "-"}</Box>
+              <Box sx={{ mb: "5px" ,display:'flex'}}>Phone:{<OverflowTooltip title={phone || "-"} length={40}/>}</Box>
               <Box
                 sx={{
                   padding: "10px",
@@ -132,7 +141,10 @@ function UserCard({
                   color: "white",
                   cursor: "pointer",
                   margin:'12px 0 0 0',
-                  width:'150px'
+                  width:'150px',
+                  '&:hover': {
+                    background: "rgb(180,52,260)"
+                  }
                 }}
                 onClick={download}
               >

@@ -3,7 +3,7 @@
   "HOME": "/Home",
   "ABOUT": "/About",
   "CONTACT": "/Contact",
-  "SEARCHRESULT": "/Result/:query",
+  "SEARCHRESULT": "/Result",
   "RESULTS": "/Results",
   "UPLOAD": "/Upload",
   "PROFILEDETAILS": "/ProfileDetails/:id"

@@ -22,13 +22,13 @@ export const Cards = ({ heading, value, component, info }) => {
   );
 };
 
-export const RecentlyViewed = ({ name, color }) => {
+export const RecentlyViewed = ({ name, color, clickHandler }) => {
   const array = name.split(" ");
   const avatar = array.map((str) => str.charAt(0)).join("");
-  console.log("Name :", name);
 
   return (
     <Box
+      onClick={clickHandler}
       sx={{
         border: "0px solid red",
         display: "flex",
@@ -44,7 +44,7 @@ export const RecentlyViewed = ({ name, color }) => {
           bgcolor: color,
         }}
       >
-        {avatar}
+        {avatar?.slice(0, 2)?.toUpperCase()}
       </Avatar>
       <Box sx={{ m: '10px 0 0 0' }}>
         <OverflowTooltip title={name} length={18} fontSize="18px" />

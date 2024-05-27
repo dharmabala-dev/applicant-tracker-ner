@@ -99,6 +99,14 @@ export const login = (body) => {
 };
 
 
+export const postRecentSearches = (profileId) => {
+    return api
+        .post(`user/view/${profileId}`)
+        .then(payload => {
+            return payload;
+        });
+};
+
 export const viewRecentSearches = () => {
     return api
         .get(`user/viewhistory`)

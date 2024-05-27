@@ -4,7 +4,7 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 
-export default function Filter({ input, label, menuItems }) {
+export default function Filter({ input, label, menuItems,sendData,type="hardcoded" }) {
   const [selected, setSelected] = useState(input);
   const selectionChangeHandler = (event) => {
     setSelected(event?.target?.value);
@@ -21,12 +21,12 @@ export default function Filter({ input, label, menuItems }) {
         label="Age"
         onChange={selectionChangeHandler}
       >
-        <MenuItem value="">
+        <MenuItem value="" onClick={()=>sendData(type!=="hardcorded" ?[]:"")}>
           <em>None</em>
         </MenuItem>
         {menuItems.map((item) => {
           return (
-            <MenuItem value={item?.name} sx={{ fontSize: "14px" }} key={item?.name}>
+            <MenuItem value={item?.name} sx={{ fontSize: "14px" }} key={item?.name} onClick={()=>sendData(type!=="hardcoded"?item?.id:item?.name)}>
               {item?.name}
             </MenuItem>
           );
