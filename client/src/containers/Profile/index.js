@@ -54,7 +54,7 @@ function ProfileDetails({ PassedId }) {
     useEffect(() => {
         PassedId = id;
         profileDetailsById(PassedId).then((data) => {
-            console.log(data[0]);
+            // console.log(data[0]);
             const profileData = data[0];
             setProfile(profileData);
             setSkills(profileData.skills || []);
@@ -160,13 +160,13 @@ function ProfileDetails({ PassedId }) {
     };
 
     const handleSave = () => {
-        console.log("handleSave triggered");
+        // console.log("handleSave triggered");
         const requestBody = 
             {profile:profile}
         ;
         editProfileById(profile.id, requestBody).then((res) => {
-            console.log('rb',requestBody);
-            console.log("res", res);
+            // console.log('rb',requestBody);
+            // console.log("res", res);
         }).catch((error) => {
             console.log("err", error);
         })
@@ -194,7 +194,7 @@ function ProfileDetails({ PassedId }) {
     const handleDownload = () => {
         const splitProfile = profile.FileName.split('.');
         const blobName = splitProfile[0] + "_" + profile.id + ".pdf";
-        console.log(blobName);
+        // console.log(blobName);
         if (blobName) {
             // fetchResume(blobName)
             //     .then((res) => {
