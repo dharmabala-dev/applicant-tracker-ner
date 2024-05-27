@@ -52,7 +52,7 @@ module.exports = {
                             });
                         }
                         else{
-                            res.send(blobName);
+                            res.status(400).send(blobName);
                         }
                     })
                     .catch((err)=>{
@@ -101,8 +101,13 @@ module.exports = {
                             else{
                                 count--;
                                 alreadyUploadedFiles.push(file.originalname);
-                                if(count==0){
-                                    res.send({uploadedFiles: uploadedFiles, alreadyUploadedFiles: alreadyUploadedFiles, rejectedFiles: rejectedFiles});
+                                if(count==0){                                    
+                                    if(uploadedFiles.length===0) {
+                                        res.status(400).send({alreadyUploadedFiles: alreadyUploadedFiles, rejectedFiles: rejectedFiles});
+                                    } 
+                                    else {
+                                        res.send({uploadedFiles: uploadedFiles, alreadyUploadedFiles: alreadyUploadedFiles, rejectedFiles: rejectedFiles});
+                                    }
                                 }
                             }
                             console.log(count + "||" + file.originalname);
