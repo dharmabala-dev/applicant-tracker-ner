@@ -66,6 +66,10 @@ function buildQuery(profile, pagination){
                     const note = profile[index].toLowerCase().replace(/\s+/g,' ').trim();
                     query+= (`LOWER("${index}") LIKE '%${note}%' AND `);
                     break;
+                case 'ProfileName':
+                    const name = profile[index].toLowerCase().replace(/\s+/g,' ').trim();
+                    query+= (`LOWER("${index}") LIKE '%${name}%' AND `);
+                    break;
                 default:
                     query+= (`LOWER("${index}") = '${profile[index].toLowerCase()}' AND `);
                     break;
