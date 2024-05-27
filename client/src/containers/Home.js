@@ -195,8 +195,8 @@ function Home() {
                   // "&:hover": {
                   //   backgroundColor: "#D0CDC8",
                   // },
-                  color: "#CBCBD7",
-                  border: "1px solid rgb(183, 179, 171)",
+                  color: "black",
+                  border: "1px solid #A1A9A9",
                   borderRadius: "20px",
                   width: "100%",
                   height: "40px",
@@ -210,9 +210,9 @@ function Home() {
                 startAdornment={
                   <Box
                     sx={{ cursor: "pointer", margin: "5px 5px 0px 10px" }}
-                    onClick={() => search()}
+                  // onClick={() => search()}
                   >
-                    <SearchIcon />
+                    <SearchIcon sx={{ color: '#CBCBD7' }} />
                   </Box>
                 }
                 endAdornment={
