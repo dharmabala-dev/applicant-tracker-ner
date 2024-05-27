@@ -19,7 +19,7 @@ function UserCard({
     words?.forEach((word) => {
       result?.push(word?.substring(0, 1));
     });
-    return result?.join(" ");
+    return result?.join(" ")?.slice(0, 3)?.toUpperCase() || '-';
   }
   const download = () => {
     console.log("download");
