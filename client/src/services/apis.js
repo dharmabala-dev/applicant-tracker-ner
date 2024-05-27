@@ -8,7 +8,11 @@ const API_TOKEN = process.env.REACT_APP_API_TOKEN;
 // Profile Upload
 export const uploadSingleFile = (file) => {
     return axios
-        .post(`${API_URL}file/upload`, file)
+        .post(`${API_URL}file/upload`, file, {
+            headers: {
+                Authorization: "Bearer " + API_TOKEN,
+            },
+        })
         .then(payload => {
             return payload;
         });
@@ -16,7 +20,11 @@ export const uploadSingleFile = (file) => {
 
 export const uploadBatchFiles = (files) => {
     return axios
-        .post(`${API_URL}file/bulkupload`, files)
+        .post(`${API_URL}file/bulkupload`, files, {
+            headers: {
+                Authorization: "Bearer " + API_TOKEN,
+            },
+        })
         .then(payload => {
             return payload;
         });
@@ -128,19 +136,19 @@ export const skillList = () => {
         });
 };
 
-export const profileDetailsById=(id)=>{
+export const profileDetailsById = (id) => {
     return api
-    .get(`profile/get?id=${id}`)
-    .then(payload => {
-        return payload;
-    });
+        .get(`profile/get?id=${id}`)
+        .then(payload => {
+            return payload;
+        });
 }
 
 
-export const editProfileById=(id,body)=>{
+export const editProfileById = (id, body) => {
     return api
-    .put(`profile/edit/${id}`,body)
-    .then(payload => {
-        return payload;
-    });
+        .put(`profile/edit/${id}`, body)
+        .then(payload => {
+            return payload;
+        });
 }
