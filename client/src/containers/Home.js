@@ -105,7 +105,7 @@ function Home() {
               color={profile?.color}
               clickHandler={() => {
                 navigate(`/Profiledetails/${profile?.profile?.id}`);
-                postSearch(profile?.id);
+                postSearch(profile?.profile?.id);
               }}
             />
           </Grid>
