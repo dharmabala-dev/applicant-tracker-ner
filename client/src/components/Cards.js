@@ -22,22 +22,10 @@ export const Cards = ({ heading, value, component, info }) => {
   );
 };
 
-export const RecentlyViewed = ({ name }) => {
+export const RecentlyViewed = ({ name, color }) => {
   const array = name.split(" ");
   const avatar = array.map((str) => str.charAt(0)).join("");
-
-  const colors = [
-    "#ff9b9b",
-    "#6BC7C5",
-    "#F7Bf81",
-    "#e3ffd7",
-    "#ddc2ff",
-    "#cdd3ff",
-    "#ffdcf1",
-    "#eed7a1",
-    "#f7efd2",
-    "#b9e2f5",
-  ];
+  console.log("Name :", name);
 
   return (
     <Box
@@ -46,20 +34,20 @@ export const RecentlyViewed = ({ name }) => {
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
-        cursor:'pointer'
+        cursor: 'pointer'
       }}
     >
       <Avatar
         sx={{
           height: 70,
           width: 70,
-          bgcolor: colors[Math.floor(Math.random() * colors.length)],
+          bgcolor: color,
         }}
       >
         {avatar}
       </Avatar>
-      <Box sx={{m:'10px 0 0 0'}}>
-        <OverflowTooltip title={name} length={18} fontSize="18px"/>
+      <Box sx={{ m: '10px 0 0 0' }}>
+        <OverflowTooltip title={name} length={18} fontSize="18px" />
       </Box>
     </Box>
   );
