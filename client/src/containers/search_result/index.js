@@ -452,13 +452,13 @@ const handleKeyDown = (event) => {
           sendData={filterRole}
         />
 
-        <Filter
+        {/* <Filter
           type="skills"
           input=""
           label="Skill"
           menuItems={skillsDropdown}
           sendData={filterSkill}
-        />
+        /> */}
 
         <Filter
           input=""
