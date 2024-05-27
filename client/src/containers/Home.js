@@ -209,7 +209,7 @@ function Home() {
                 onChange={onChange}
                 startAdornment={
                   <Box
-                    sx={{ cursor: "pointer", margin: "5px 5px 0px 10px" }}
+                    sx={{ margin: "5px 5px 0px 10px" }}
                   // onClick={() => search()}
                   >
                     <SearchIcon sx={{ color: '#CBCBD7' }} />
